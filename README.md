@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-1954%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-1972%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -386,6 +386,9 @@ Stand einliest, hat danach dieselbe Kutte. Erreichbar über die Rang-Zeile auf
   | Wissen | 10 bis 100 Karten, die eine Woche halten · *Taktgefühl*: die erste gespielte Frage richtig |
   | Griffbrett | 12, 36 und alle 72 Stellen, die beim Finden eine Woche halten · *In- und auswendig*: alle 72 auch beim Benennen |
   | Anlässe | *Weihnachtsgig*, *Lemmy*, *Ozzy*: an einem Tag des Anlasses geübt — nur sichtbar, wenn verdient, nie als Umriss |
+
+  Ein paar weitere stehen nirgends: *Fundstücke* sieht man erst, wenn man sie
+  hat.
 
 - **Tourshirts** — jedes Quartal mit Übung ist eine Tour mit festem Namen,
   und jede hängt als grosses Pixel-Shirt am Stand. Die Farbe kommt vom ersten

@@ -132,6 +132,9 @@ Komponente.
   nach einer Woche ohne Übung startet er angeschlagen (erst ab `AUSGERUHT_AB`), gefallen fragt man
   nur über `istGefallen`; er steht nur auf *Heute* und im Abschluss, nie in der Session; Begründung in
   `docs/marke-und-merch.md`.
+- **Versteckte Aufnäher (`lib/session/fundstuecke.ts`) stehen erst verdient an der Kutte** und
+  fallen aus dem Log. Jede Bedingung heisst „ist einmal passiert", nie „eine Zeit lang nicht",
+  und keine belohnt Menge; Begründung in `docs/marke-und-merch.md`.
 - **Der Advent (`lib/session/advent.ts`, `advent-daten.ts`) fällt aus dem Log und wird nicht
   gespeichert.** Ein Übungstag im Dezember öffnet ein Türchen, verpasste holt man nach; die
   Türchen sind Daten, ihre Riffe gehen durch `pruefeSong`, Fakten brauchen Quelle; nur auf

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-1954%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-1972%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -388,6 +388,9 @@ imports their data gets the same vest back. Reached through the rank line on
   | Knowledge | 10 to 100 cards that hold for a week · *Sense of time*: the first played question answered right |
   | Fretboard | 12, 36 and all 72 places that hold for a week when finding · *In- und auswendig*: all 72 when naming too |
   | Occasions | *Weihnachtsgig*, *Lemmy*, *Ozzy*: practised on a day of the occasion — only visible once earned, never as an outline |
+
+  A few more are listed nowhere: *Fundstücke* (finds) only show up once you
+  have them.
 
 - **Tour shirts** — every quarter with practice is a tour with a fixed name,
   and each hangs at the stand as a big pixel shirt. The colour comes from the

@@ -105,6 +105,16 @@
   der Kutte, **nie als Umriss**: Weihnachten und zwei Gedenktage als leere Kreise
   wären Schmuck und eine Lücke, die sich nur selten füllen lässt. Ein Gedenktag
   belohnt nichts ausser dem Dasein: kein Zähler, keine Stufen.
+- **Versteckte Aufnäher stehen nirgends, bis sie verdient sind** (`fundstuecke.ts`, Reihe *Fundstücke*).
+  Fünf Funde: *Geisterriff* (sauber zwischen 0 und 4 Uhr Gerätezeit), *Paranoid* (an einem Freitag, dem 13.),
+  *Phönix* (ein Riff erst auf *Nochmal*, später sauber im Zieltempo), *Maschine* (gemessenes Timing ab 95) und
+  *Zwei Hälse* (an einem Tag sechs und sieben Saiten sauber). Kein Umriss, kein „?", keine Anzahl; unter der
+  Kutte sagt nur ein Satz, dass es sie gibt, und erst die verdiente Kachel nennt die Bedingung. Jede Bedingung
+  heisst „ist einmal passiert": der Log wächst nur, also nimmt kein später Abgleich einen Fund weg —
+  Bedingungen, die von einer Lücke leben, gehören nicht dazu, und Zufallsfunde auch nicht, denn die müsste
+  man speichern. Es gibt keinen Stichtag: was der Log schon erfüllt, hängt mit dem damaligen Tag da.
+  Repertoire-Blöcke zählen nur für *Paranoid*. Die Idee verborgener Aufnäher stammt aus Daniels Orga-App,
+  die Bedingungen sind neu. Die Bilder (`public/merch/aufnaeher-fund-*.png`) schreibt `tools/fundstuecke.mjs`.
 - **Pixelkunst nur ganzzahlig.** Rangszenen (96 × 48) und Aufnäher (24 × 24)
   liegen in `public/merch/` und stammen aus Daniels eigener Orga-App, wo sie
   zuerst gezeichnet wurden; die Szene *Hall of Fame* fehlte dort und ist in
