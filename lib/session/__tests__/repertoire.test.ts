@@ -51,6 +51,37 @@ const MAI = new Date("2026-05-01T10:00:00Z")
 const JUNI = new Date("2026-06-01T10:00:00Z")
 const JULI = new Date("2026-07-01T10:00:00Z")
 
+describe("Reihenfolge der Abschnitte", () => {
+  const refrain = abschnitt({ id: "a2", name: "Refrain", von: 9, bis: 16 })
+  const solo = abschnitt({ id: "a3", name: "Solo", von: 9, bis: 16, spur: "Lead" })
+  const intro = abschnitt({ id: "a1", name: "Intro", von: 1, bis: 8 })
+  const ids = (s: RepertoireSong) => s.abschnitte.map((a) => a.id)
+
+  it("folgt beim Speichern den Takten, nicht der Eingabe", () => {
+    const r = songSpeichern(LEERES_REPERTOIRE, song({ abschnitte: [refrain, intro] }), MAI)
+    expect(ids(r.songs[0])).toEqual(["a1", "a2"])
+  })
+
+  it("sortiert auch, was schon anders gespeichert ist", () => {
+    const roh = JSON.stringify({ songs: [song({ abschnitte: [refrain, intro] })] })
+    expect(ids(repertoireAusText(roh).repertoire.songs[0])).toEqual(["a1", "a2"])
+  })
+
+  it("behält bei gleichem Starttakt die Reihenfolge", () => {
+    const lesen = (...abschnitte: Abschnitt[]) => ids(repertoireSongSchema.parse(song({ abschnitte })))
+    expect(lesen(solo, refrain, intro)).toEqual(["a1", "a3", "a2"])
+    expect(lesen(refrain, solo, intro)).toEqual(["a1", "a2", "a3"])
+  })
+
+  it("nimmt Lernstand und Daten beim Umsortieren mit", () => {
+    const sitzt = { ...refrain, status: "sitzt" as const, zuletzt: MAI.toISOString() }
+    const alt = songSpeichern(LEERES_REPERTOIRE, song({ abschnitte: [sitzt] }), MAI)
+    const neu = songSpeichern(alt, { ...alt.songs[0], abschnitte: [...alt.songs[0].abschnitte, intro] }, JUNI)
+    expect(ids(neu.songs[0])).toEqual(["a1", "a2"])
+    expect(neu.songs[0].abschnitte[1]).toEqual(alt.songs[0].abschnitte[0])
+  })
+})
+
 describe("Abschnitte", () => {
   it("liegen innerhalb der Takte", () => {
     expect(mit(abschnitt({ von: 25, bis: 32 }))).toBe(true)

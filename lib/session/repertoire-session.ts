@@ -72,7 +72,8 @@ function aeltesteZuerst<T extends { a: Abschnitt }>(liste: T[]): T[] {
  *
  * 1. A repetition, if a section in place is due and none was repeated lately.
  * 2. Otherwise an open section. While fewer than `OFFEN_ZUGLEICH` have been
- *    started, the next new one in list order joins; after that the one that has
+ *    started, the next new one joins (songs in list order, sections by bar);
+ *    after that the one that has
  *    waited longest.
  * 3. Otherwise nothing, and the session stays as it is.
  */
