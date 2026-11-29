@@ -129,7 +129,8 @@ Komponente.
   `docs/marke-und-merch.md`.
 - **Der Wochengegner (`lib/session/wochengegner.ts`) fällt aus Log und Wissens-Log und wird
   nicht gespeichert.** Jede Trefferquelle hat einen Deckel, ein Abend allein schafft ihn nie;
-  er steht nur auf *Heute* und im Abschluss, nie in der Session; Begründung in
+  nach einer Woche ohne Übung startet er angeschlagen (erst ab `AUSGERUHT_AB`), gefallen fragt man
+  nur über `istGefallen`; er steht nur auf *Heute* und im Abschluss, nie in der Session; Begründung in
   `docs/marke-und-merch.md`.
 - **Der Advent (`lib/session/advent.ts`, `advent-daten.ts`) fällt aus dem Log und wird nicht
   gespeichert.** Ein Übungstag im Dezember öffnet ein Türchen, verpasste holt man nach; die

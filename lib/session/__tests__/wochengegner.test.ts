@@ -1,13 +1,18 @@
 import { describe, expect, it } from "vitest"
 import { ALLE_DRILLS_BY_ID } from "../drills"
+import { alben } from "../album"
 import {
+  AUSGERUHT_AB,
   COMBO_AB,
   DECKEL,
   GEGNER_HP,
   GEGNER_NAMEN,
+  VORSCHADEN,
   combo,
+  gefalleneWochen,
   gegnerGefallenDurch,
   gegnerName,
+  vorschaden,
   wochengegner,
   wochenTreffer,
 } from "../wochengegner"
@@ -111,6 +116,98 @@ describe("Sieg durch diese Session", () => {
 
   it("schweigt, solange er steht", () => {
     expect(gegnerGefallenDurch({ log: log(), theorie: LEER }, { log: log(ergebnis("2026-11-18", 3)), theorie: LEER }, MITTWOCH)).toBeNull()
+  })
+})
+
+describe("Ausgeruht", () => {
+  // Die Woche ab 2026-12-07; ihre Vorwoche läuft vom 30.11. bis 6.12.
+  const JETZT = new Date("2026-12-09T12:00:00")
+  const ALT = ergebnis("2026-11-24", 2)
+
+  /** `sauber` saubere Blöcke an vier Tagen mit drei Riffen im Zieltempo, dazu `n` Antworten. */
+  const kampf = (n: number) => {
+    const riffe = Object.values(ALLE_DRILLS_BY_ID).filter((d) => d.kind === "riff").slice(0, 3)
+    const tage = ["2026-12-07", "2026-12-08", "2026-12-09", "2026-12-10"]
+    // 4 Tage + 4 Blöcke + 3 Riffe am Ziel (6) = 14 Treffer ohne Wissen.
+    const r = tage.map((tag, i) => {
+      const riff = riffe[i % 3]
+      return ergebnis(tag, 3, riff.targetBpm, "12:00:00", riff.id)
+    })
+    return { log: log(ALT, ...r), theorie: wissen(n, "2026-12-09") }
+  }
+
+  it("nach leerer Vorwoche startet er angeschlagen", () => {
+    const g = wochengegner(log(ALT), LEER, JETZT)
+    expect(g).toMatchObject({ hp: GEGNER_HP, vorschaden: VORSCHADEN, rest: 16, gefallen: false })
+    expect(g.treffer.summe).toBe(0)
+  })
+
+  it("nach einer Woche mit Übung nicht", () => {
+    expect(wochengegner(log(ALT, ergebnis("2026-12-02", 2)), LEER, JETZT)).toMatchObject({ vorschaden: 0, rest: GEGNER_HP })
+  })
+
+  it("wer neu ist, hat nicht pausiert", () => {
+    expect(vorschaden(log(), "2026-12-07")).toBe(0)
+    expect(vorschaden(log(ergebnis("2026-12-08", 3)), "2026-12-07")).toBe(0)
+  })
+
+  it("längere Pausen bringen nicht mehr", () => {
+    expect(vorschaden(log(ergebnis("2026-10-05", 3)), "2026-12-21")).toBe(VORSCHADEN)
+  })
+
+  it("Wissen allein ist keine Übung, ein Repertoire-Block schon", () => {
+    expect(wochengegner(log(ALT), wissen(3, "2026-12-02"), JETZT).vorschaden).toBe(VORSCHADEN)
+    const repertoire = ergebnis("2026-12-02", 2, 80, "12:00:00", "repertoire")
+    expect(wochengegner(log(ALT, repertoire), LEER, JETZT).vorschaden).toBe(0)
+  })
+
+  it("die Vorwoche geht von Montag bis Sonntag", () => {
+    expect(vorschaden(log(ALT, ergebnis("2026-12-06", 2, 80, "23:59:00")), "2026-12-07")).toBe(0)
+    expect(vorschaden(log(ALT, ergebnis("2026-11-30", 2, 80, "00:01:00")), "2026-12-07")).toBe(0)
+    expect(vorschaden(log(ergebnis("2026-11-29", 2, 80, "23:59:00")), "2026-12-07")).toBe(VORSCHADEN)
+  })
+
+  it("rechnet über den Jahreswechsel", () => {
+    expect(vorschaden(log(ergebnis("2026-12-30", 2)), "2027-01-04")).toBe(0)
+    expect(vorschaden(log(ergebnis("2026-12-23", 2)), "2027-01-04")).toBe(VORSCHADEN)
+  })
+
+  it("gilt erst ab dem Stichtag, auch nicht rückwirkend", () => {
+    const frueher = log(ergebnis("2026-10-05", 2))
+    expect(vorschaden(frueher, AUSGERUHT_AB)).toBe(VORSCHADEN)
+    expect(vorschaden(frueher, "2026-11-23")).toBe(0)
+    expect(wochengegner(frueher, LEER, new Date("2026-11-29T23:00:00")).rest).toBe(GEGNER_HP)
+  })
+
+  it("16 Treffer fällen ihn, 15 nicht", () => {
+    const knapp = kampf(1)
+    expect(wochengegner(knapp.log, knapp.theorie, JETZT)).toMatchObject({ rest: 1, gefallen: false })
+    const genug = kampf(2)
+    expect(wochengegner(genug.log, genug.theorie, JETZT)).toMatchObject({ rest: 0, gefallen: true })
+  })
+
+  it("eine normale perfekte Session reicht auch angeschlagen nicht", () => {
+    const [a, b] = Object.values(ALLE_DRILLS_BY_ID).filter((d) => d.kind === "riff")
+    const session = [a, b, a, b, a].map((d, i) => ergebnis("2026-12-09", 4, d.targetBpm, `12:0${i}:00`, d.id))
+    const g = wochengegner(log(ALT, ...session), wissen(4, "2026-12-09"), JETZT)
+    expect(g.treffer.summe).toBe(14)
+    expect(g.rest).toBe(2)
+  })
+
+  it("Sieg, Quests und Album zählen den Vorschaden gleich", () => {
+    const sieg = kampf(2)
+    const vorher = { log: sieg.log, theorie: LEER }
+    expect(gegnerGefallenDurch(vorher, sieg, JETZT)?.gefallen).toBe(true)
+    expect(gegnerGefallenDurch(sieg, sieg, JETZT)).toBeNull()
+    expect(gefalleneWochen(sieg.log, sieg.theorie)).toBe(1)
+    const [album] = alben(sieg.log, sieg.theorie, new Date("2026-12-13T12:00:00"))
+    expect(album.tracks.map((t) => t.gegner !== null)).toEqual([false, true])
+  })
+
+  it("nachgelieferte Übungen der Vorwoche nehmen den Vorschaden wieder", () => {
+    const sieg = kampf(2)
+    const abgeglichen = log(...sieg.log.results, ergebnis("2026-12-02", 2))
+    expect(wochengegner(abgeglichen, sieg.theorie, JETZT)).toMatchObject({ vorschaden: 0, gefallen: false })
   })
 })
 

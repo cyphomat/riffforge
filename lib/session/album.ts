@@ -4,7 +4,7 @@ import { hash } from "./gurt"
 import { dayKey, SAUBER_AB, weekKey } from "./progress"
 import { kalenderwoche } from "./rueckblick"
 import { TECHNIQUES, type DrillResult, type PracticeLog, type Technique } from "./types"
-import { GEGNER_HP, gegnerName, wochenTreffer } from "./wochengegner"
+import { gegnerName, istGefallen } from "./wochengegner"
 import type { TheoryLog } from "@/lib/theory/types"
 import { SONGS } from "@/lib/theory/songs"
 
@@ -181,7 +181,7 @@ export function alben(log: PracticeLog, theorie: TheoryLog, jetzt: Date = new Da
       sauber: ergebnisse.filter((r) => r.rating >= SAUBER_AB).length,
       songs: SONGS.filter((s) => gespielt.has(s.id)).map((s) => s.titel),
       bestwerte,
-      gegner: wochenTreffer(log, theorie, woche).summe >= GEGNER_HP ? gegnerName(woche) : null,
+      gegner: istGefallen(log, theorie, woche) ? gegnerName(woche) : null,
     })
   }
 
