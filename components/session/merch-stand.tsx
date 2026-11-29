@@ -47,14 +47,13 @@ import { Rampenlicht } from "@/components/session/rampenlicht"
 import { AlbumKarte } from "@/components/session/album-karte"
 import type { PracticeLog } from "@/lib/session/types"
 import { loadTheoryLog } from "@/lib/storage/theory-log"
+import { BackpatchAnsicht } from "@/components/session/backpatch-ansicht"
+import { backpatches as berechneBackpatches, type Backpatch } from "@/lib/session/backpatches"
+import { datum } from "@/lib/session/datum"
 import { THEORY_CARDS } from "@/lib/theory/cards"
 import { alben, type Album } from "@/lib/session/album"
 
-/** `2026-06-15` → `15.6.2026` — wie man ein Datum auf einen Aufnäher stickt. */
-export function datum(tag: string): string {
-  const [jahr, monat, tagZahl] = tag.split("-").map(Number)
-  return `${tagZahl}.${monat}.${jahr}`
-}
+export { datum }
 
 /**
  * Ein neuer Rang, mit seiner Bühne. Kommt alle paar Monate einmal — am
@@ -305,6 +304,7 @@ export function MerchStand() {
     drops: DropStand[]
     log: PracticeLog
     album: Album | null
+    rueckseite: Backpatch[]
   } | null>(null)
   // Welche Gitarre im Rampenlicht steht (Index in der Reihe der verdienten), oder keine.
   const [licht, setLicht] = useState<number | null>(null)
@@ -324,11 +324,12 @@ export function MerchStand() {
       drops: dropStaende(DROPS, log, isoLokal()),
       log,
       album: alben(log, loadTheoryLog())[0] ?? null,
+      rueckseite: berechneBackpatches(log, loadTheoryLog()),
     })
   }, [])
 
   if (!stand) return null
-  const { rang, liste, touren, festival, rangTage, riffs, drops, log, album } = stand
+  const { rang, liste, touren, festival, rangTage, riffs, drops, log, album, rueckseite } = stand
   const stufe = gezeigt ?? rang.stufe
   const buehne = RAENGE[stufe]
   const frueher = stufe !== rang.stufe
@@ -511,6 +512,9 @@ export function MerchStand() {
             )
           })}
         </section>
+
+        <h2 className="tape">Rücken der Kutte</h2>
+        <BackpatchAnsicht liste={rueckseite} rang={rang.titel} />
       </div>
 
       <div className="spalte">

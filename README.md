@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-1972%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-1995%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -389,6 +389,14 @@ Stand einliest, hat danach dieselbe Kutte. Erreichbar über die Rang-Zeile auf
 
   Ein paar weitere stehen nirgends: *Fundstücke* sieht man erst, wenn man sie
   hat.
+
+- **Backpatches** — vier grosse Aufnäher für den Rücken der Kutte, jeder
+  selten: *Bossjäger* (zehn Wochen, in denen die Treffer allein den
+  Wochengegner fällen), *Alle Elf* (jede Technik an fünf Tagen sauber),
+  *Meisterriffs* (neun Riffs sauber im Zieltempo) und *Langspielplatte*
+  (vierzig Übungswochen in einem Jahr). Hinten steht dein Rang, in der Mitte
+  der Patch, den du antippst; zu sehen sind die verdienten und der nächste
+  offene mit seinem Stand.
 
 - **Tourshirts** — jedes Quartal mit Übung ist eine Tour mit festem Namen,
   und jede hängt als grosses Pixel-Shirt am Stand. Die Farbe kommt vom ersten

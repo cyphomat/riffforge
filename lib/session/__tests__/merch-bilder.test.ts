@@ -2,6 +2,7 @@ import { existsSync, readFileSync } from "node:fs"
 import { join } from "node:path"
 import { describe, expect, it } from "vitest"
 import { STANDARD } from "@/lib/session/anlaesse"
+import { BACKPATCHES, backpatchBild, KUTTE_RUECKEN_BILD } from "@/lib/session/backpatches"
 import { DROPS } from "@/lib/session/drops-daten"
 import { HAAR_AB, roadieBild } from "@/lib/session/haare"
 import { FUNDSTUECKE } from "../fundstuecke"
@@ -26,6 +27,15 @@ describe("Die Bilder am Merch-Stand", () => {
       expect(existsSync(pfad), gruppe).toBe(true)
       expect(groesse(pfad), gruppe).toEqual([24, 24])
     }
+  })
+
+  it("haben jeden Backpatch, 48 × 48, und die Kutte von hinten, 80 × 96", () => {
+    for (const b of BACKPATCHES) {
+      const pfad = datei(backpatchBild(b.id))
+      expect(existsSync(pfad), b.id).toBe(true)
+      expect(groesse(pfad), b.id).toEqual([48, 48])
+    }
+    expect(groesse(datei(KUTTE_RUECKEN_BILD))).toEqual([80, 96])
   })
 
   it("haben eine Szene für den Willkommens-Schirm, 96 × 48", () => {

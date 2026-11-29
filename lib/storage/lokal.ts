@@ -16,6 +16,7 @@ import {
   type RepertoireSong,
 } from "@/lib/session/repertoire"
 import { zusammenfuehren } from "@/lib/session/repertoire-datei"
+import { backpatchWahlSchema } from "@/lib/session/backpatches"
 import { boardWahlSchema, STANDARD_WAHL, type BoardWahl } from "@/lib/session/board"
 import { sessionStandSchema, type SessionStand } from "@/lib/session/session-stand"
 import { aufgezogen, gespielt, LEERES_SAITENBUCH, saitenBuchSchema, type SaitenBuch } from "@/lib/session/saiten"
@@ -47,11 +48,12 @@ const GITARREN_KEY = "mga.gitarren.v1"
 const DROP_KEY = "mga.drop-gesehen.v1"
 const BOARD_KEY = "mga.board.v1"
 const RIFFBUCH_KEY = "mga.riffbuch.v1"
+const BACKPATCH_KEY = "mga.backpatch.v1"
 const REPERTOIRE_KEY = "mga.repertoire.v1"
 const REPERTOIRE_KAPUTT_KEY = `${REPERTOIRE_KEY}.broken`
 
 /** Alle Schlüssel dieses Moduls. `clearLokal` muss jeden erwischen. */
-const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY]
+const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, BACKPATCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY]
 
 function lesen(key: string): string | null {
   if (typeof window === "undefined") return null
@@ -382,6 +384,27 @@ export function boardWahl(): BoardWahl {
 
 export function merkeBoardWahl(wahl: BoardWahl): void {
   schreiben(BOARD_KEY, JSON.stringify(boardWahlSchema.parse(wahl)))
+}
+
+/**
+ * Welcher Backpatch (`lib/session/backpatches.ts`) getragen wird.
+ *
+ * Gehört dem Gerät, wie die Wahl am Board; verdient ist er aus dem Log.
+ * Kaputtes heisst keine Wahl, dann gilt der zuletzt verdiente.
+ */
+export function backpatchWahl(): string | null {
+  const roh = lesen(BACKPATCH_KEY)
+  if (!roh) return null
+  try {
+    const geprueft = backpatchWahlSchema.safeParse(JSON.parse(roh))
+    return geprueft.success ? geprueft.data.getragen : null
+  } catch {
+    return null
+  }
+}
+
+export function merkeBackpatch(id: string): void {
+  schreiben(BACKPATCH_KEY, JSON.stringify(backpatchWahlSchema.parse({ getragen: id })))
 }
 
 /**

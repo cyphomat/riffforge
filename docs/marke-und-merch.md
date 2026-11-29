@@ -364,3 +364,29 @@
   nach Übungstagen, Bernstein bei gefälltem Gegner. Die Farben der Pappe sind Bild, nicht App-Palette,
   und stehen deshalb als Hex-Werte im Code, wie beim Shirt-Stoff.
 - **Der Eingang liegt am Merch-Stand links unter dem Rang**, nicht auf *Heute* und nie in der Session.
+
+## Backpatches
+
+- **Vier grosse Aufnäher für den Rücken** (`backpatches.ts`), die Idee aus der Orga-App, die
+  Bedingungen neu: *Bossjäger* (zehn Wochen, in denen die Treffer allein den Wochengegner fällen),
+  *Alle Elf* (jede der elf Techniken an fünf Tagen sauber), *Meisterriffs* (neun verschiedene Riffs
+  sauber im Zieltempo — sechs Saiten haben elf, sieben Saiten zählen mit) und *Langspielplatte* (vierzig
+  Übungswochen in einem Jahr, Donnerstagsregel wie beim Album).
+- **Ein später Abgleich nimmt nichts weg.** Gezählt wird nur, was durch einen weiteren Eintrag nicht
+  kleiner werden kann. Deshalb zählt *Bossjäger* ohne den Vorschaden (er verschwindet, wenn die Vorwoche
+  nachgeliefert wird) und kann hinter der Zahl der Quests liegen. Aus demselben Grund kein Tag, an dem
+  *alles* sauber war, und kein nachgespielter Kartenstand. Die Elf und die Tage sind festgehalten: eine
+  zwölfte Technik nimmt den Patch nicht zurück.
+- **Kein Timing.** 85 Punkte verlangen rund 10 ms Streuung bei fast allen Treffern; bei Einführung wurde
+  selten gemessen und weit darunter. **Kein Stichtag:** am Bestehenden ändert sich nichts, was der
+  Log schon erfüllt, gilt mit dem damaligen Tag.
+- **Nicht übernommen:** Patches für Rang oder Gold (der Rang steht unten auf dem Rocker), für erledigte
+  Aufgaben, für Wissen und Serien (gibt es an der Kutte).
+- **Gespeichert wird nur, welcher getragen wird** (`mga.backpatch.v1`, `lib/storage/lokal.ts`), wie die
+  Wahl am Board: weder Abgleich noch Sicherung. Ohne gültige Wahl gilt der zuletzt verdiente. Zu sehen
+  sind die verdienten und **nur der nächste offene** mit seinem Stand. Bei *Langspielplatte* ist das der
+  Stand des laufenden Jahres, auch wenn die restlichen Wochen nicht mehr reichen.
+- Gemeldet wird ein neuer Patch im Abschluss einer Session (`SessionSummary`), nie in der Session und
+  nicht nach einem Lick. Die Bilder (48 × 48, die Weste 80 × 96, beide dreifach) schreibt
+  `tools/backpatches.mjs`; die Rocker-Texte sind HTML darüber.
+
