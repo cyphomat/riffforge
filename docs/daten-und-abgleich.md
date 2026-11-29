@@ -91,6 +91,11 @@
   Überlappen dürfen sich Abschnitte nur auf **verschiedenen Spuren** —
   Rhythmus und Solo liegen oft über denselben Takten. Je Abschnitt bleibt das
   erste Datum für *langsam* und *sitzt* stehen; ein Rückschritt löscht nichts.
+  **Abschnitte stehen nach ihrem ersten Takt** (`repertoireSongSchema`), nicht
+  nach der Eingabe: ein nachgetragenes Intro gehört nach vorn, auf der Songseite
+  wie in der Auswahl der Session. Sortiert wird im Schema, damit Laden,
+  Speichern und Einlesen dasselbe ergeben und Gespeichertes keinen Umbau
+  braucht; bei gleichem Starttakt bleibt die Reihenfolge.
   Die Oberfläche liegt unter *Drills* (`/drills/repertoire`): ein fünfter
   Eintrag passt auf dem Handy nicht in die Leiste. Sie sagt auf jedem
   Bildschirm ausser beim Bearbeiten, dass der Stand nur auf diesem Gerät liegt,

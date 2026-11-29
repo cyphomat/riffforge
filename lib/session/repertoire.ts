@@ -105,6 +105,9 @@ export const repertoireSongSchema = z
       if (doppelt) melden(i, `${a.name} überlappt ${doppelt.name}`)
     })
   })
+  // Sections follow the song, not the order they were entered in. Here, so that
+  // loading, saving and importing agree. Equal starts keep their order.
+  .transform((song) => ({ ...song, abschnitte: [...song.abschnitte].sort((a, b) => a.von - b.von) }))
 export type RepertoireSong = z.infer<typeof repertoireSongSchema>
 
 export const repertoireSchema = z.object({

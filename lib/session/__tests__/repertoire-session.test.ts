@@ -4,6 +4,7 @@ import { buildSession, MAX_AM_STUECK, tagesZufall } from "../builder"
 import { aufnaeher, TIGHT_N } from "../merch"
 import {
   abschnittGeuebt,
+  LEERES_REPERTOIRE,
   songSpeichern,
   type Abschnitt,
   type Repertoire,
@@ -68,8 +69,16 @@ describe("Auswahl", () => {
     expect(gewaehlt(rep())).toBeNull()
   })
 
-  it("nimmt neue Abschnitte in Listenreihenfolge, bis drei in Arbeit sind", () => {
+  it("nimmt neue Abschnitte der Reihe nach, bis drei in Arbeit sind", () => {
     const r = rep(abschnitt("a1", { zuletzt: vor(2) }), abschnitt("a2", { zuletzt: vor(1) }), abschnitt("a3"), abschnitt("a4"))
+    expect(gewaehlt(r)).toBe("a3")
+  })
+
+  it("zieht ein nachgetragenes Intro vor die späteren neuen Abschnitte", () => {
+    const strophe = abschnitt("a1", { von: 9, bis: 16, zuletzt: vor(1) })
+    const refrain = abschnitt("a2", { von: 17, bis: 24 })
+    const intro = abschnitt("a3", { von: 1, bis: 8 })
+    const r = songSpeichern(LEERES_REPERTOIRE, song([strophe, refrain, intro]), JETZT)
     expect(gewaehlt(r)).toBe("a3")
   })
 

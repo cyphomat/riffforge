@@ -116,7 +116,14 @@ describe("Import legt dazu", () => {
     expect(ergebnis.repertoire.songs[0].abschnitte.map((a) => a.id)).toEqual(["a1"])
   })
 
-  it("hängt neue Abschnitte an und zieht die Taktzahl mit", () => {
+  it("sortiert einen neuen Abschnitt nach seinen Takten ein", () => {
+    const refrain = abschnitt({ id: "a2", name: "Refrain", von: 9, bis: 16 })
+    const datei = mit(song({ abschnitte: [abschnitt({ name: "Intro" }), refrain] }))
+    const ergebnis = zusammenfuehren(mit(song({ abschnitte: [refrain] })), datei)
+    expect(ergebnis.repertoire.songs[0].abschnitte.map((a) => a.name)).toEqual(["Intro", "Refrain"])
+  })
+
+  it("nimmt neue Abschnitte dazu und zieht die Taktzahl mit", () => {
     const datei = mit(song({ takte: 40, abschnitte: [abschnitt(), abschnitt({ id: "a2", name: "Bridge", von: 33, bis: 40 })] }))
     const ergebnis = zusammenfuehren(mit(song()), datei)
     expect(ergebnis.repertoire.songs[0].takte).toBe(40)
