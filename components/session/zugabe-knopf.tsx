@@ -7,15 +7,15 @@ import { SongPlayer } from "@/lib/audio/song-player"
 import { zugabeRiff } from "@/lib/session/zugabe"
 import { merkeRiffGehoert } from "@/lib/storage/lokal"
 import { aktiveBand, aktivesBoard } from "@/lib/storage/board"
-import type { DrillResult } from "@/lib/session/types"
+import type { DrillResult, PracticeLog } from "@/lib/session/types"
 
 /**
  * Die Zugabe auf dem Abschluss-Zettel: ein Riff, einmal, übers Board, ohne
  * Klick. Nur Ton, nur auf Tippen — der AudioContext entsteht erst dort.
  */
-export function ZugabeKnopf({ results, tag }: { results: DrillResult[]; tag: string }) {
+export function ZugabeKnopf({ results, tag, log }: { results: DrillResult[]; tag: string; log: PracticeLog }) {
   const engine = useAudioEngine()
-  const riff = zugabeRiff(results, tag)
+  const riff = zugabeRiff(results, tag, log)
   const [spielt, setSpielt] = useState(false)
   const [player] = useState(
     () => new SongPlayer(engine, {

@@ -8,24 +8,24 @@ import { BAND, dabei, bandUmschalten, stufeAb } from "@/lib/session/band"
 import { RAENGE } from "@/lib/session/merch"
 import { AMPS, PEDALE, type Amp, type Pedal } from "@/lib/session/board-daten"
 import { STANDARD_WAHL, gewaehlterAmp, kette, pedaleGeordnet, umschalten, type BoardWahl, type Besitz } from "@/lib/session/board"
-import { TUERCHEN } from "@/lib/session/advent-daten"
+import { SONG_DRILLS } from "@/lib/session/drills-songs"
 import { balkenFelder, besitz as berechneBesitz, questGeordnet, questStand, type QuestStand } from "@/lib/session/quests"
 import { boardWahl, merkeBoardWahl } from "@/lib/storage/lokal"
 import { loadLog } from "@/lib/storage/practice-log"
 import { loadTheoryLog } from "@/lib/storage/theory-log"
 
-const PROBE = TUERCHEN.find((t) => t.art === "riff")!
+// A regular song, never an advent riff: those stay behind their doors.
+const PROBE = SONG_DRILLS[0]
 
 /** Ein kurzes Riff zum Hören, mit dem Board, wie es gerade steht. */
 function Probe({ wahlStempel }: { wahlStempel: string }) {
   const engine = useAudioEngine()
   const [bpm, setBpm] = useState(60)
-  if (PROBE.art !== "riff") return null
   return (
     <div className="mt-3 space-y-3">
-      <NotenMitTab song={PROBE.riff.song} mitNamen />
+      <NotenMitTab song={PROBE.song!} mitNamen />
       {/* Der Schlüssel baut den Player neu, sobald sich das Board ändert — er liest es beim Anlegen. */}
-      <SongBedienung key={wahlStempel} song={PROBE.riff.song} bpm={bpm} onBpm={setBpm} engine={engine} riffId={PROBE.riff.id} />
+      <SongBedienung key={wahlStempel} song={PROBE.song!} bpm={bpm} onBpm={setBpm} engine={engine} riffId={PROBE.id} />
     </div>
   )
 }

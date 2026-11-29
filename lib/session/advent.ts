@@ -1,4 +1,4 @@
-import { AUFNAEHER_TUERCHEN, TUERCHEN, TUERCHEN_ANZAHL, type Tuerchen } from "./advent-daten"
+import { AUFNAEHER_TUERCHEN, TUERCHEN, TUERCHEN_ANZAHL, type AdventRiff, type Tuerchen } from "./advent-daten"
 import { dayKey } from "./progress"
 import type { PracticeLog } from "./types"
 
@@ -56,11 +56,8 @@ export function adventJahr(iso: string): number | null {
   return /^\d{4}-12-\d{2}$/.test(iso) ? Number(iso.slice(0, 4)) : null
 }
 
-/**
- * Die Tage, an denen die Aufnäher-Türchen aufgingen — der Tag des 12. und des
- * 24. Übungstags im Dezember, über alle Jahre im Log, der früheste gewinnt.
- */
-export function adventAufnaeherTage(log: PracticeLog): Record<number, string> {
+/** Every year with at least one practice day in December, ascending. */
+function dezemberJahre(log: PracticeLog): number[] {
   const jahre = new Set<number>()
   for (const r of log.results) {
     const zeit = Date.parse(r.at)
@@ -69,8 +66,25 @@ export function adventAufnaeherTage(log: PracticeLog): Record<number, string> {
       if (tag.slice(5, 7) === "12") jahre.add(Number(tag.slice(0, 4)))
     }
   }
+  return [...jahre].sort()
+}
+
+/**
+ * The riffs behind doors that have been opened in any December. Only these may
+ * be played outside the doors themselves, so nothing is spoiled early.
+ */
+export function offeneAdventRiffe(log: PracticeLog): AdventRiff[] {
+  const weitestes = Math.max(0, ...dezemberJahre(log).map((jahr) => offeneTuerchen(log, jahr)))
+  return TUERCHEN.flatMap((t) => (t.art === "riff" && t.nr <= weitestes ? [t.riff] : []))
+}
+
+/**
+ * Die Tage, an denen die Aufnäher-Türchen aufgingen — der Tag des 12. und des
+ * 24. Übungstags im Dezember, über alle Jahre im Log, der früheste gewinnt.
+ */
+export function adventAufnaeherTage(log: PracticeLog): Record<number, string> {
   const aus: Record<number, string> = {}
-  for (const jahr of [...jahre].sort()) {
+  for (const jahr of dezemberJahre(log)) {
     const tage = adventTage(log, jahr)
     for (const n of AUFNAEHER_TUERCHEN) {
       if (tage.length >= n && !aus[n]) aus[n] = tage[n - 1]

@@ -282,7 +282,7 @@ export function SessionSummary({
         </div>
       )}
 
-      <ZugabeKnopf results={results} tag={isoLokal()} />
+      <ZugabeKnopf results={results} tag={isoLokal()} log={log} />
 
       <div className="mt-6 flex flex-wrap gap-[9px]">
         <Link href="/" className="btn flex-1">

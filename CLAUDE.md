@@ -140,7 +140,8 @@ Komponente.
   Kartenstand, kein Timing), keine belohnt Menge; Begründung in `docs/marke-und-merch.md`.
 - **Der Advent (`lib/session/advent.ts`, `advent-daten.ts`) fällt aus dem Log und wird nicht
   gespeichert.** Ein Übungstag im Dezember öffnet ein Türchen, verpasste holt man nach; die
-  Türchen sind Daten, ihre Riffe gehen durch `pruefeSong`, Fakten brauchen Quelle; nur auf
+  Türchen sind Daten, ihre Riffe gehen durch `pruefeSong` und erklingen anderswo erst bei offenem
+  Türchen, Fakten brauchen Quelle; nur auf
   *Heute* und `/advent`, nie in der Session; Begründung in `docs/marke-und-merch.md`.
 - **Das Board (`lib/session/board*.ts`, `lib/audio/board.ts`) färbt nur die Töne der Wiedergabe,
   nie Metronom oder Klicks.** Besitz fällt über Quests aus dem Log (kein Gold, kein Kontostand),
