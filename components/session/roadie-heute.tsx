@@ -6,15 +6,16 @@ import { asset } from "@/lib/base-path"
 import { isoLokal } from "@/lib/session/anlaesse"
 import { sichtbareDrops, type Drop } from "@/lib/session/drops"
 import { DROPS } from "@/lib/session/drops-daten"
+import { haarStufe, roadieBild } from "@/lib/session/haare"
 import { heuteSpruch } from "@/lib/session/roadie"
 import type { PracticeLog } from "@/lib/session/types"
 import { dropGesehen, merkeDropGesehen } from "@/lib/storage/lokal"
 
 /** Der Roadie als Pixelbild: 16 px, dreifach gezeichnet, steht still. */
-export function RoadieBild({ className = "" }: { className?: string }) {
+export function RoadieBild({ stufe, className = "" }: { stufe: number; className?: string }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element -- statischer Export, kein Optimizer
-    <img src={asset("/bilder/roadie.png")} alt="" width={48} height={48} className={`pixel flex-none ${className}`} />
+    <img src={asset(roadieBild(stufe))} alt="" width={48} height={48} className={`pixel flex-none ${className}`} />
   )
 }
 
@@ -26,7 +27,7 @@ export function RoadieBild({ className = "" }: { className?: string }) {
  * deshalb nichts, wie beim Anlass-Banner.
  */
 export function RoadieHeute({ log }: { log: PracticeLog }) {
-  const [stand, setStand] = useState<{ spruch: string; neu: Drop | null } | null>(null)
+  const [stand, setStand] = useState<{ spruch: string; neu: Drop | null; haare: number } | null>(null)
 
   useEffect(() => {
     const heute = isoLokal()
@@ -35,11 +36,12 @@ export function RoadieHeute({ log }: { log: PracticeLog }) {
     setStand({
       spruch: heuteSpruch(log, heute, drops),
       neu: neuester && dropGesehen() !== neuester.id ? neuester : null,
+      haare: haarStufe(log),
     })
   }, [log])
 
   if (!stand) return null
-  const { spruch, neu } = stand
+  const { spruch, neu, haare } = stand
 
   return (
     <div className="mt-3">
@@ -74,7 +76,7 @@ export function RoadieHeute({ log }: { log: PracticeLog }) {
         </aside>
       )}
       <div className="flex items-center gap-3">
-        <RoadieBild />
+        <RoadieBild stufe={haare} />
         <p className="text-[13.5px] italic leading-snug text-muted">„{spruch}“</p>
       </div>
     </div>

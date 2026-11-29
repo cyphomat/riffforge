@@ -19,6 +19,12 @@ const SHELL = [
   'icons/icon-512.png',
   // Steht in der Navigation auf jeder Seite — offline ohne es fehlte das Zeichen.
   'icons/totenkopf.svg',
+  // Der Roadie in jeder Haarstufe: die nächste soll auch ohne Netz da sein.
+  'bilder/roadie-0.png',
+  'bilder/roadie-1.png',
+  'bilder/roadie-2.png',
+  'bilder/roadie-3.png',
+  'bilder/roadie-4.png',
 ]
 
 self.addEventListener('install', (event) => {

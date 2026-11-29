@@ -124,6 +124,9 @@ Komponente.
   gespeichert.** Drops sind Daten in `drops-daten.ts`; selten und episch brauchen
   Fakt und Quelle, `drops.test.ts` prüft es. Der Roadie spricht nur auf *Heute* und im
   Abschluss, der Tag wählt den Satz; Begründung in `docs/marke-und-merch.md`.
+- **Die Haare des Roadies (`lib/session/haare.ts`) fallen aus den aktiven Wochen im Log und
+  werden nicht gespeichert.** Pausen kürzen nichts, es gibt keinen Zähler; Begründung in
+  `docs/marke-und-merch.md`.
 - **Der Wochengegner (`lib/session/wochengegner.ts`) fällt aus Log und Wissens-Log und wird
   nicht gespeichert.** Jede Trefferquelle hat einen Deckel, ein Abend allein schafft ihn nie;
   er steht nur auf *Heute* und im Abschluss, nie in der Session; Begründung in

@@ -18,6 +18,7 @@ import { RoadieBild } from "@/components/session/roadie-heute"
 import { isoLokal } from "@/lib/session/anlaesse"
 import { sichtbareDrops } from "@/lib/session/drops"
 import { DROPS } from "@/lib/session/drops-daten"
+import { haarStufe, wachstumsSpruch } from "@/lib/session/haare"
 import { uebungsSpruch } from "@/lib/session/roadie"
 import { COMBO_AB, combo, gegnerGefallenDurch, type Wochengegner } from "@/lib/session/wochengegner"
 import { ZugabeKnopf } from "@/components/session/zugabe-knopf"
@@ -97,11 +98,17 @@ export function SessionSummary({
   const [sieg, setSieg] = useState<Wochengegner | null>(null)
   const kette = combo(results)
   // Der Roadie sagt einen Satz zur Übung; welcher, entscheidet der Tag, nicht der Zufall.
-  const [spruch, setSpruch] = useState<string | null>(null)
+  // Sind durch diese Session seine Haare gewachsen, ist das der Satz.
+  const [roadie, setRoadie] = useState<{ spruch: string; haare: number } | null>(null)
   useEffect(() => {
     const tagHeute = isoLokal()
-    setSpruch(uebungsSpruch(results, tagHeute, sichtbareDrops(DROPS, tagHeute)))
-  }, [results])
+    setRoadie({
+      spruch:
+        wachstumsSpruch(previousLog, log) ??
+        uebungsSpruch(results, tagHeute, sichtbareDrops(DROPS, tagHeute)),
+      haare: haarStufe(log),
+    })
+  }, [results, previousLog, log])
   useEffect(() => {
     const theorie = loadTheoryLog()
     setNeu(
@@ -244,10 +251,10 @@ export function SessionSummary({
         </>
       )}
 
-      {spruch && (
+      {roadie && (
         <div className="mt-6 flex items-center gap-3">
-          <RoadieBild />
-          <p className="text-[13.5px] italic leading-snug text-muted">„{spruch}“</p>
+          <RoadieBild stufe={roadie.haare} />
+          <p className="text-[13.5px] italic leading-snug text-muted">„{roadie.spruch}“</p>
         </div>
       )}
 
