@@ -245,8 +245,12 @@
 - **Nur auf *Heute* und im Abschluss, nie in der Session.** Die Karte steht unter dem Roadie,
   erst wer einmal geübt hat, sieht sie. Die Siegkarte erscheint im Abschluss, wenn genau diese
   Session ihn gefällt hat (Vorher-nachher-Rechnung wie bei den Aufnähern, eine zweite Session
-  am selben Tag feiert nichts doppelt). Das Monster ist ein Pixelbild aus Rechtecken in
-  Variablenfarben, ohne Bewegung.
+  am selben Tag feiert nichts doppelt).
+- **Jeder Name hat sein eigenes Monster** (`gegner-bilder.ts`, 24 × 18 Zellen): als Textraster,
+  gezeichnet als Rechtecke in Variablenfarben, ohne Bewegung. Das Bild hängt am Namen, nicht am
+  Index, damit Name und Gestalt nie auseinanderlaufen. Besiegt gehen die Augen aus, Schallwellen und
+  Funken verschwinden. Vorbild für Kontur und Glühaugen war eine eigene Skizzensammlung; die Motive
+  sind neu, weil die Namen vom Verstärker erzählen. Keine PNGs, also nichts für `sw.js`.
 - **Die Combo** (`combo`, ab `COMBO_AB` = 3) ist die längste Kette sauberer Blöcke in Folge
   innerhalb einer Session. Ein wackeliger Block bricht sie. Sie steht nur auf dem Zettel.
 

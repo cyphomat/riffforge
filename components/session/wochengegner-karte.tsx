@@ -42,7 +42,7 @@ export function WochengegnerKarte({ log }: { log: PracticeLog }) {
     <aside className="card mt-3" aria-label={`Wochengegner: ${name}`}>
       <span className="kicker text-dim">Gegner der Woche</span>
       <div className="mt-2 flex items-center gap-4">
-        <PixelGegner besiegt={gefallen} />
+        <PixelGegner name={name} besiegt={gefallen} />
         <div className="min-w-0 flex-1">
           <p className="display text-[20px] leading-none text-fg">{name}</p>
           <p className="mt-2 text-[13px] leading-snug text-muted">
