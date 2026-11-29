@@ -217,8 +217,17 @@
   `components/session/roadie-heute.tsx`): auf *Heute* unter dem Banner und auf
   dem Abschluss-Zettel, ohne Animation. Welcher Satz, entscheidet der Tag
   (`hash`), nicht der Zufall — dieselbe Regel wie beim Plan: zurückgerechnet,
-  nicht gewürfelt. Er ist 16 × 16, dreifach gezeichnet (`public/bilder/roadie.png`,
-  `tools/drops.mjs`).
+  nicht gewürfelt. Er ist 16 × 16, dreifach gezeichnet (`public/bilder/roadie-0.png`
+  bis `-4.png`, `tools/drops.mjs`).
+- **Seine Haare wachsen mit den aktiven Wochen** (`lib/session/haare.ts`, Idee aus Roadie):
+  kurz, Nacken, Schulter, lang, Mähne ab 0, 4, 10, 18 und 30 Wochen mit mindestens einer
+  Übung. Gezählt werden alle Wochen, nicht die Serie — eine Pause schneidet nichts ab, und
+  wie beim Rang wird nichts gespeichert. Die Abstände wachsen, weil „alle vier Wochen" nach
+  16 Wochen am Ende gewesen wäre; die Zahlen sind eine Vermutung. Es gibt keinen Zähler und
+  kein „noch n Wochen": die Haare lassen sich nicht abarbeiten. Nur der Abschluss, in dem
+  eine Stufe dazukommt, ersetzt den Satz des Roadies durch einen zur neuen Frisur. Braun,
+  weil Schwarz auf dem Shirt und dunklem Grund verschwand. `sw.js` legt alle fünf Bilder in
+  die Hülle, damit eine neue Stufe auch ohne Netz erscheint.
 - **Die Karte des neuen Drops auf *Heute*** bleibt, bis „Gesehen" oder „Zum
   Gurt" gedrückt wurde; gemerkt wird nur die Drop-ID, pro Gerät
   (`dropGesehen` in `lib/storage/lokal.ts`).

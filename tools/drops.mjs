@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 /**
  * Erzeugt public/bilder/drop-<id>.png (die Bühne eines Drops, 96 × 48) und
- * public/bilder/roadie.png (der Roadie, 16 × 16).
+ * public/bilder/roadie-0.png bis -4.png (der Roadie, 16 × 16, je Haarstufe).
  *
  * Beides steht still — Riffforge animiert keinen Schmuck. Gezeichnet wird
  * ganzzahlig über die Klasse `.pixel`, die Bühne dreifach wie die Rangszenen,
@@ -73,18 +73,18 @@ for (const [id, szene] of Object.entries(SZENEN)) {
   writeFileSync(join(ziel, `drop-${id}.png`), pngSchreiben(szene()))
 }
 
-/** Der Roadie, 16 × 16: Kappe, Gesicht, schwarzes Shirt, Jeans, Stiefel. */
+/** Der Roadie, 16 × 16: Kappe, Gesicht, schwarzes Shirt, Jeans, Stiefel. Die Haare kommen darüber. */
 const ROADIE = {
-  farben: { k: "#17171c", s: "#f1c08e", h: "#d64534", t: "#26262e", w: "#e9e9ee", j: "#3d5f9a" },
+  farben: { k: "#17171c", s: "#f1c08e", h: "#d64534", t: "#26262e", w: "#e9e9ee", j: "#3d5f9a", b: "#8a5a2e", d: "#5e3b1d" },
   raster: [
     "................",
     ".....hhhhhh.....",
     "....hhhhhhhh....",
     "....kkkkkkkk....",
-    "....kssssssk....",
-    "....kskssksk....",
-    "....kssssssk....",
-    ".....kssssk.....",
+    ".....ssssss.....",
+    ".....skssks.....",
+    ".....ssssss.....",
+    "......ssss......",
     "...tttttttttt...",
     "..stttttttttts..",
     "..stttwwwwttts..",
@@ -95,7 +95,46 @@ const ROADIE = {
     "..kkkkk..kkkkk..",
   ],
 }
+
+/**
+ * Die Haarstufen aus `lib/session/haare.ts`: je Zeile die linke Hälfte, rechts
+ * wird gespiegelt. Braun, weil Schwarz auf dem Shirt und dunklem Grund verschwindet.
+ */
+const HAARE = [
+  // kurz
+  { 4: "....b...", 5: "....b..." },
+  // Nacken
+  { 4: "....b...", 5: "....b...", 6: "....b...", 7: "....bd.." },
+  // Schulter
+  { 4: "...bb...", 5: "...bb...", 6: "...bb...", 7: "...bbd..", 8: "...bd..." },
+  // lang
+  { 3: "...b....", 4: "...bb...", 5: "...bb...", 6: "...bb...", 7: "...bbd..", 8: "...bb...", 9: "...bb...", 10: "...bd..." },
+  // Mähne
+  {
+    2: "...b....",
+    3: "..bb....",
+    4: "..bbb...",
+    5: ".bbbb...",
+    6: ".bbbb...",
+    7: ".dbbbd..",
+    8: ".bbbb...",
+    9: "..bbb...",
+    10: "..bbd...",
+    11: "...bd...",
+    12: "...d....",
+  },
+]
+
 for (const zeile of ROADIE.raster) if (zeile.length !== 16) throw new Error(`Roadie: Zeile „${zeile}" ist nicht 16 breit`)
-const roadie = bild(16, 16, "#000000", false)
-malen(roadie, ROADIE, 0, 0, 1, ".")
-writeFileSync(join(ziel, "roadie.png"), pngSchreiben(roadie))
+HAARE.forEach((haare, stufe) => {
+  const raster = ROADIE.raster.map((zeile, y) => {
+    const links = haare[y]
+    if (!links) return zeile
+    if (links.length !== 8) throw new Error(`Haare ${stufe}: Zeile „${links}" ist nicht 8 breit`)
+    const voll = [...links, ...[...links].reverse()]
+    return [...zeile].map((punkt, x) => (voll[x] === "." ? punkt : voll[x])).join("")
+  })
+  const roadie = bild(16, 16, "#000000", false)
+  malen(roadie, { farben: ROADIE.farben, raster }, 0, 0, 1, ".")
+  writeFileSync(join(ziel, `roadie-${stufe}.png`), pngSchreiben(roadie))
+})
