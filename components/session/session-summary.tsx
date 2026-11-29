@@ -14,6 +14,8 @@ import { loadTheoryLog } from "@/lib/storage/theory-log"
 import { THEORY_CARDS } from "@/lib/theory/cards"
 import type { TheoryLog } from "@/lib/theory/types"
 import { AufnaeherKachel, RangAufstieg } from "@/components/session/merch-stand"
+import { BACKPATCH_RASTER, BackpatchKachel } from "@/components/session/backpatch-ansicht"
+import { backpatches, neueBackpatches, type Backpatch } from "@/lib/session/backpatches"
 import { RoadieBild } from "@/components/session/roadie-heute"
 import { isoLokal } from "@/lib/session/anlaesse"
 import { sichtbareDrops } from "@/lib/session/drops"
@@ -90,6 +92,8 @@ export function SessionSummary({
   // Was diese Session an Aufnähern gebracht hat — als Differenz zweier voller
   // Läufe, damit eine zweite Session am selben Tag nichts doppelt feiert.
   const [neu, setNeu] = useState<Aufnaeher[]>([])
+  // Ein Backpatch ist noch seltener; dieselbe Rechnung.
+  const [ruecken, setRuecken] = useState<Backpatch[]>([])
   // Ein neuer Rang ist seltener als ein Aufnäher — alle paar Monate — und
   // bekommt deshalb seine Bühne zu sehen. Dieselbe Vorher-nachher-Rechnung.
   const [aufstieg, setAufstieg] = useState<Rang | null>(null)
@@ -116,6 +120,9 @@ export function SessionSummary({
         aufnaeher(previousLog, previousTheory ?? theorie, THEORY_CARDS),
         aufnaeher(log, theorie, THEORY_CARDS),
       ),
+    )
+    setRuecken(
+      neueBackpatches(backpatches(previousLog, previousTheory ?? theorie), backpatches(log, theorie)),
     )
     const vorher = rang(previousLog)
     const nachher = rang(log)
@@ -248,6 +255,23 @@ export function SessionSummary({
           <Link href="/merch" className="btn btn-ghost btn-small mt-[9px] w-full py-3">
             Zum Merch-Stand ›
           </Link>
+        </>
+      )}
+
+      {ruecken.length > 0 && (
+        <>
+          <h2 className="rule mb-3 mt-9">{ruecken.length === 1 ? "Neuer Backpatch" : "Neue Backpatches"}</h2>
+          <div className={BACKPATCH_RASTER}>
+            {ruecken.map((b) => (
+              <BackpatchKachel key={b.id} b={b} />
+            ))}
+          </div>
+          {/* With new patches the link already stands above. */}
+          {neu.length === 0 && (
+            <Link href="/merch" className="btn btn-ghost btn-small mt-[9px] w-full py-3">
+              Zum Merch-Stand ›
+            </Link>
+          )}
         </>
       )}
 

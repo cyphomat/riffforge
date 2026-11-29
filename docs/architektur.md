@@ -88,6 +88,9 @@
 | `components/session/start-gitarre.tsx` | Start-Schirm eines frischen Durchgangs: gewürfelte Gitarre, neu würfeln, Stimmgerät aufklappen |
 | `lib/session/merch.ts` | Der Merch-Stand: Rang, Aufnäher, Tourshirts — alles aus den Logs |
 | `components/session/merch-stand.tsx` | Rang, Kutte und Tourshirts als Bildschirm |
+| `lib/session/backpatches.ts` | Die Backpatches: vier Bedingungen, Stand, was zu sehen ist, welcher getragen wird — rein, alles aus beiden Logs |
+| `components/session/backpatch-ansicht.tsx` | Die Kutte von hinten mit Rockern und Wahl; die Kachel auch für den Abschluss |
+| `lib/session/datum.ts` | Ein Tag, wie er auf einem Aufnäher steht (`15.6.2026`) |
 | `lib/session/gurt.ts` | Der Gurt: Riff-Plektren, Aussehen aus der Drill-ID, Patina und Staub — rein, alles aus dem Log |
 | `lib/session/drops.ts` | Drop-Schema, Sichtbarkeit nach Datum, Freischaltung nach Übungstagen im Monat — rein |
 | `lib/session/drops-daten.ts` | Die Drops, ein Datensatz je Monat; `drops.test.ts` prüft Fakt und Quelle |
@@ -158,6 +161,7 @@
 | `tools/readme-bilder.mjs` | Banner, Rangleiter und Kutte der READMEs, aus derselben Pixelkunst |
 | `tools/anlaesse.mjs` | Die Anlass-Motive nach `public/bilder/anlass-*.png` und die Aufnäher nach `public/merch/aufnaeher-anlass-*.png` |
 | `tools/gitarren.mjs` | Die Rack-Gitarren, je Rang eine, nach `public/merch/gitarre-*.png` |
+| `tools/backpatches.mjs` | Die Backpatches nach `public/merch/backpatch-*.png` und die Kutte von hinten |
 | `tools/pixel.mjs` | PNG lesen und schreiben, ganzzahlig vergrössern, SVG aus Rechtecken — ohne Browser |
 | `lib/theory/cards.ts` | Der Wissenskatalog (reine Daten) |
 | `lib/theory/rhythm.ts` | Rhythmusfiguren als Zeitpunkte, und ihre Bewertung |

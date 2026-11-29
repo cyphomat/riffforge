@@ -135,6 +135,9 @@ Komponente.
 - **Versteckte Aufnäher (`lib/session/fundstuecke.ts`) stehen erst verdient an der Kutte** und
   fallen aus dem Log. Jede Bedingung heisst „ist einmal passiert", nie „eine Zeit lang nicht",
   und keine belohnt Menge; Begründung in `docs/marke-und-merch.md`.
+- **Backpatches (`lib/session/backpatches.ts`) fallen aus Log und Wissens-Log; gespeichert wird nur
+  der getragene, und nur auf dem Gerät.** Bedingungen zählen nur, was passiert ist (kein Vorschaden, kein
+  Kartenstand, kein Timing), keine belohnt Menge; Begründung in `docs/marke-und-merch.md`.
 - **Der Advent (`lib/session/advent.ts`, `advent-daten.ts`) fällt aus dem Log und wird nicht
   gespeichert.** Ein Übungstag im Dezember öffnet ein Türchen, verpasste holt man nach; die
   Türchen sind Daten, ihre Riffe gehen durch `pruefeSong`, Fakten brauchen Quelle; nur auf

@@ -624,6 +624,45 @@
     opacity: 0.75;
   }
 
+  /* Die Kutte von hinten (80 × 96, dreifach). Rocker, Patch und Text liegen
+     auf dem Bild und gehören zum Stoff — feste Farben, in jedem Theme. */
+  .kutte-ruecken {
+    @apply relative mx-auto;
+    width: 240px;
+    height: 288px;
+  }
+  .kutte-ruecken > img {
+    @apply block max-w-none;
+  }
+  .kutte-ruecken .rocker {
+    @apply absolute text-center;
+    left: 36px;
+    width: 168px;
+    height: 36px;
+    font-size: 20px;
+    line-height: 36px;
+    color: #f2c14e;
+  }
+  .kutte-ruecken .rocker.oben {
+    top: 39px;
+  }
+  .kutte-ruecken .rocker.unten {
+    top: 240px;
+  }
+  .kutte-ruecken .patch,
+  .kutte-ruecken .leer {
+    @apply absolute;
+    left: 48px;
+    top: 87px;
+    width: 144px;
+    height: 144px;
+  }
+  .kutte-ruecken .leer {
+    @apply flex items-center justify-center border-2 border-dashed px-3 text-center text-[13px] leading-snug;
+    border-color: #8b8d99;
+    color: #d8d3c6;
+  }
+
   /* Der Setlist-Zettel am Abschluss — mit Gaffa-Tape an die Bühne
      geklebt. Gespielt und sauber ist durchgestrichen, wie auf einem echten
      Zettel am Monitor; was zäh war, bekommt den Stempel „nochmal". */

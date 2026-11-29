@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-1972%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-1995%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -391,6 +391,14 @@ imports their data gets the same vest back. Reached through the rank line on
 
   A few more are listed nowhere: *Fundstücke* (finds) only show up once you
   have them.
+
+- **Back patches** — four big patches for the back of the vest, each of them
+  rare: *Bossjäger* (ten weeks in which hits alone bring down the weekly
+  opponent), *Alle Elf* (every technique clean on five days), *Meisterriffs*
+  (nine riffs clean at target tempo) and *Langspielplatte* (forty weeks of
+  practice in one year). Your rank sits on the bottom rocker, the patch you
+  tap in the middle; you see the earned ones and the next open one with its
+  progress.
 
 - **Tour shirts** — every quarter with practice is a tour with a fixed name,
   and each hangs at the stand as a big pixel shirt. The colour comes from the
