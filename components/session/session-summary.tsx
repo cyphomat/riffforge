@@ -225,7 +225,7 @@ export function SessionSummary({
         <aside className="card mt-6" aria-label={`${sieg.name} ist gefallen`}>
           <span className="kicker text-akzent">Gegner der Woche besiegt</span>
           <div className="mt-2 flex items-center gap-4">
-            <PixelGegner besiegt />
+            <PixelGegner name={sieg.name} besiegt />
             <p className="display text-[20px] leading-none text-fg">{sieg.name}</p>
           </div>
         </aside>
