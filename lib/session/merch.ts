@@ -3,6 +3,7 @@ import { istRepertoire } from "./repertoire-session"
 import { SIEBEN_DRILLS_BY_ID } from "./drills-sieben"
 import { LEAD_DRILL_ID, SITZT_AB } from "./lead"
 import { dayKey, weekKey } from "./progress"
+import { FUNDSTUECKE, fundTage } from "./fundstuecke"
 import { TECHNIQUE_LABELS, type DrillResult, type PracticeLog, type Technique } from "./types"
 import { newCard, review, type CardState } from "@/lib/theory/fsrs"
 import { HALS_PREFIX, istHalsAntwort } from "@/lib/theory/hals-id"
@@ -35,7 +36,16 @@ import type { TheoryCard, TheoryLog } from "@/lib/theory/types"
 /** Ein Tag als `YYYY-MM-DD`, lokal. */
 type Tag = string
 
-export type Reihe = "buehne" | "handwerk" | "technik" | "lead" | "sieben" | "wissen" | "hals" | "anlaesse"
+export type Reihe =
+  | "buehne"
+  | "handwerk"
+  | "technik"
+  | "lead"
+  | "sieben"
+  | "wissen"
+  | "hals"
+  | "anlaesse"
+  | "fundstuecke"
 
 export const REIHEN: Array<{ id: Reihe; titel: string }> = [
   { id: "buehne", titel: "Bühne" },
@@ -46,6 +56,7 @@ export const REIHEN: Array<{ id: Reihe; titel: string }> = [
   { id: "wissen", titel: "Wissen" },
   { id: "hals", titel: "Griffbrett" },
   { id: "anlaesse", titel: "Anlässe" },
+  { id: "fundstuecke", titel: "Fundstücke" },
 ]
 
 export interface Aufnaeher {
@@ -177,16 +188,20 @@ function wochenLaeufe(tage: Tag[]): Array<{ tag: Tag; laenge: number }> {
  * Aufnähern der Anlässe ist es genauso: Sie stehen nur da, wenn sie verdient
  * sind (`anlaesse` nennt deren Kennungen) — Weihnachten und zwei Gedenktage
  * als leere Umrisse wären Schmuck und eine Lücke, die sich nur selten füllt.
+ * Fundstücke (`funde`) sind versteckt und deshalb ebenso nur dabei, wenn verdient.
  */
 export function katalog({
   mitSieben,
   anlaesse = [],
   advent = [],
+  funde = [],
 }: {
   mitSieben: boolean
   anlaesse?: string[]
   /** Die Nummern der Advents-Türchen mit Aufnäher, die verdient sind (12, 24). */
   advent?: number[]
+  /** Kennungen der gefundenen versteckten Aufnäher (`fundstuecke.ts`). */
+  funde?: string[]
 }): Omit<Aufnaeher, "verdient">[] {
   const out: Omit<Aufnaeher, "verdient">[] = []
   const p = (id: string, reihe: Reihe, gruppe: string, titel: string, text: string) =>
@@ -290,6 +305,10 @@ export function katalog({
       p(`advent-${t.nr}`, "anlaesse", "advent", t.titel, t.text)
     }
   }
+  // Fundstücke: eigene Leiter je Fund, also eigenes Bild.
+  for (const f of FUNDSTUECKE) {
+    if (funde.includes(f.id)) p(`fund-${f.id}`, "fundstuecke", `fund-${f.id}`, f.titel, f.text)
+  }
   return out
 }
 
@@ -316,10 +335,12 @@ export function aufnaeher(
     for (const a of ANLAESSE) if (a.patch && !anlassTage[a.id] && trifft(a, tag)) anlassTage[a.id] = tag
   }
   const adventTage = adventAufnaeherTage(log)
+  const funde = fundTage(log)
   const kat = katalog({
     mitSieben: ergebnisse.some(istSieben),
     anlaesse: Object.keys(anlassTage),
     advent: Object.keys(adventTage).map(Number),
+    funde: Object.keys(funde),
   })
   const gibt = new Set(kat.map((k) => k.id))
   const verdient: Record<string, Tag> = {}
@@ -342,6 +363,7 @@ export function aufnaeher(
 
   for (const [id, tag] of Object.entries(anlassTage)) setze(`anlass-${id}`, tag)
   for (const [nr, tag] of Object.entries(adventTage)) setze(`advent-${nr}`, tag)
+  for (const [id, tag] of Object.entries(funde)) setze(`fund-${id}`, tag)
 
   // ── Handwerk: sauber, gemessen, im Zieltempo
   const jeTag = new Map<Tag, DrillResult[]>()

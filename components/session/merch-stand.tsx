@@ -278,6 +278,8 @@ export function AufnaeherKachel({ a }: { a: Aufnaeher }) {
           {a.titel}
         </div>
         <p className={`mt-1 text-[13px] leading-snug ${a.verdient ? "text-muted" : "text-dim"}`}>
+          {/* Ein Fundstück stand vorher nirgends: erst hier erfährt man, wofür es ist. */}
+          {a.reihe === "fundstuecke" && <span className="mb-1 block">{a.text}</span>}
           {a.verdient ? `seit ${datum(a.verdient)}` : a.text}
         </p>
       </div>
@@ -489,7 +491,7 @@ export function MerchStand() {
         <section className="card">
           <p className="mb-1 text-[13px] text-dim">
             {verdient.length} Aufnäher verdient. Je Reihe steht der nächste als
-            Umriss da.
+            Umriss da. Ein paar stehen nirgends.
           </p>
           {REIHEN.map((reihe) => {
             const hier = [

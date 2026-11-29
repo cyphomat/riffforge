@@ -4,6 +4,7 @@ import { describe, expect, it } from "vitest"
 import { STANDARD } from "@/lib/session/anlaesse"
 import { DROPS } from "@/lib/session/drops-daten"
 import { HAAR_AB, roadieBild } from "@/lib/session/haare"
+import { FUNDSTUECKE } from "../fundstuecke"
 import { aufnaeherBild, gitarreBild, katalog, RAENGE, rangBild } from "@/lib/session/merch"
 
 /** Width and height from a PNG's header — enough to check the art is the size it is drawn at. */
@@ -19,7 +20,7 @@ describe("Die Bilder am Merch-Stand", () => {
   it("haben für jede Leiter einen Aufnäher, 24 × 24", () => {
     // Technik-Aufnäher sind gerechnet, nicht gezeichnet — sie prüft technik-zeichen.test.ts.
     // Die der Anlässe stehen im Katalog erst, wenn sie verdient sind; hier alle.
-    const gruppen = new Set(katalog({ mitSieben: true, anlaesse: STANDARD.map((x) => x.id), advent: [12, 24] }).filter((a) => !a.technik).map((a) => a.gruppe))
+    const gruppen = new Set(katalog({ mitSieben: true, anlaesse: STANDARD.map((x) => x.id), advent: [12, 24], funde: FUNDSTUECKE.map((f) => f.id) }).filter((a) => !a.technik).map((a) => a.gruppe))
     for (const gruppe of gruppen) {
       const pfad = datei(aufnaeherBild(gruppe))
       expect(existsSync(pfad), gruppe).toBe(true)
