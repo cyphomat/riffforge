@@ -242,6 +242,17 @@
   ein einziger Abend ihn nie schafft und wer wenig Zeit hat, über Wissen trotzdem vorankommt.
   Die Zahlen sind eine Vermutung und dürfen sich ändern, solange der Test mitzieht. Der Name
   fällt aus einem Hash der Woche, nicht aus dem Zufall.
+- **Ausgeruht: Nach einer Woche ohne Übung startet er angeschlagen** (`vorschaden`). Blieb die Vorwoche
+  ohne Eintrag im Übungs-Log und gab es davor einen, fehlen ihm `VORSCHADEN` (4) von 20. Wer neu ist, hat
+  nicht pausiert; drei Wochen Pause bringen nicht mehr als eine; Wissensantworten allein sind keine Übung,
+  wie bei Haaren und Album. Eine perfekte Session ohne Zusatzblöcke bringt höchstens etwa 14 und reicht
+  damit nicht, mit Zusatzblöcken kann ein langer Abend ihn aber fällen (das erlauben die Deckel mit
+  zusammen 21 an einem Tag schon ohne Bonus). Gerechnet wird erst ab der Woche vom `AUSGERUHT_AB`
+  (30.11.2026), damit sich frühere Wochen und ihr Album nicht ändern. Bekannte Grenze: Liefert der Abgleich
+  oder eine Sicherung Übungen der Vorwoche nach, entfällt der Vorschaden, und ein nur damit gefällter Gegner
+  steht wieder, samt Albumvermerk und Quest-Stand; verhindern ließe sich das nur durch Speichern. Karte,
+  Album und Quests fragen deshalb alle `istGefallen`. Die Karte sagt „angeschlagen", die vier Zellen tragen
+  einen Stahlrand, und „Treffer" zählt weiter nur Erspieltes.
 - **Nur auf *Heute* und im Abschluss, nie in der Session.** Die Karte steht unter dem Roadie,
   erst wer einmal geübt hat, sieht sie. Die Siegkarte erscheint im Abschluss, wenn genau diese
   Session ihn gefällt hat (Vorher-nachher-Rechnung wie bei den Aufnähern, eine zweite Session

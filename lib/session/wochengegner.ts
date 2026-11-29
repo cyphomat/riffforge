@@ -10,20 +10,30 @@ import type { TheoryLog } from "@/lib/theory/types"
  * Der Wochengegner: ein Verstärker-Monster mit 20 Lebenspunkten pro Woche.
  *
  * Wie der Gurt wird nichts gespeichert — die Leiste fällt aus Log und
- * Wissens-Log, ein besiegter Gegner kann nicht wieder aufstehen (beide Logs
- * sind append-only) und wandert mit dem Abgleich. Gezählt wird die Woche
+ * Wissens-Log (beide append-only) und wandert mit dem Abgleich. Gezählt wird die Woche
  * Montag bis Sonntag nach Gerätezeit, wie die Serie.
  *
  * Treffer kommen aus mehreren Quellen, jede nur bis zu ihrem Deckel: Wer
  * wenig Zeit hat, kommt über Wissen und saubere Blöcke trotzdem voran, und
  * niemand schafft ihn an einem einzigen Abend. Die Zahlen sind eine
  * Vermutung und dürfen sich ändern, solange der Test mitzieht.
+ *
+ * Ausgeruht: Nach einer Woche ohne Übung startet er angeschlagen. Auch das
+ * fällt nur aus dem Log.
  */
 
 export const GEGNER_HP = 20
 
 /** Wie viele Treffer jede Quelle höchstens beisteuert. */
 export const DECKEL = { tage: 4, sauber: 8, ziel: 6, wissen: 6 } as const
+
+/**
+ * Treffer, die er nach einer Woche ohne Übung schon eingesteckt hat. Eine
+ * normale Session ohne Zusatzblöcke reicht damit noch nicht.
+ */
+export const VORSCHADEN = 4
+/** Erster Montag, für den das gilt: frühere Wochen bleiben, wie sie waren. */
+export const AUSGERUHT_AB = "2026-11-30"
 
 /** Ab dieser Bewertung zählt ein Block als sauber (siehe `SAUBER_AB`). */
 const SAUBER = 3
@@ -54,6 +64,8 @@ export interface Wochengegner {
   woche: string
   name: string
   hp: number
+  /** Schon vor der ersten Übung abgezogen; zählt nicht als Treffer. */
+  vorschaden: number
   treffer: Treffer
   /** Übrige Lebenspunkte, nie unter null. */
   rest: number
@@ -94,11 +106,38 @@ export function wochenTreffer(log: PracticeLog, theorie: TheoryLog, woche: strin
   return { ...t, summe: t.tage + t.sauber + t.ziel + t.wissen }
 }
 
+/**
+ * `VORSCHADEN`, wenn die Vorwoche ohne Eintrag im Übungs-Log blieb und es davor
+ * schon einen gab — wer neu ist, hat nicht pausiert. Mehr Pause bringt nicht
+ * mehr. Wissensantworten allein sind keine Übung, wie bei Haaren und Album.
+ */
+export function vorschaden(log: PracticeLog, woche: string): number {
+  if (woche < AUSGERUHT_AB) return 0
+  const montag = new Date(`${woche}T12:00:00`)
+  montag.setDate(montag.getDate() - 7)
+  const vorwoche = weekKey(montag)
+  let frueher = false
+  for (const r of log.results) {
+    const t = Date.parse(r.at)
+    if (Number.isNaN(t)) continue
+    const w = weekKey(new Date(t))
+    if (w === vorwoche) return 0
+    if (w < vorwoche) frueher = true
+  }
+  return frueher ? VORSCHADEN : 0
+}
+
 export function wochengegner(log: PracticeLog, theorie: TheoryLog, jetzt: Date = new Date()): Wochengegner {
   const woche = weekKey(jetzt)
   const treffer = wochenTreffer(log, theorie, woche)
-  const rest = Math.max(0, GEGNER_HP - treffer.summe)
-  return { woche, name: gegnerName(woche), hp: GEGNER_HP, treffer, rest, gefallen: rest === 0 }
+  const vorab = vorschaden(log, woche)
+  const rest = Math.max(0, GEGNER_HP - vorab - treffer.summe)
+  return { woche, name: gegnerName(woche), hp: GEGNER_HP, vorschaden: vorab, treffer, rest, gefallen: rest === 0 }
+}
+
+/** Die eine Antwort für Karte, Album und Quests. */
+export function istGefallen(log: PracticeLog, theorie: TheoryLog, woche: string): boolean {
+  return vorschaden(log, woche) + wochenTreffer(log, theorie, woche).summe >= GEGNER_HP
 }
 
 /**
@@ -137,7 +176,9 @@ export const COMBO_AB = 3
 
 /**
  * Wie viele Wochen es gibt, in denen der Gegner gefallen ist — über alles, was
- * im Log steht. Monoton: der Log wächst nur, und eine gefallene Woche bleibt es.
+ * im Log steht. Der Log wächst nur, eine gefallene Woche bleibt es. Eine
+ * Ausnahme: liefert der Abgleich Übungen der Vorwoche nach, entfällt der
+ * Vorschaden, und ein nur damit gefällter Gegner steht wieder.
  */
 export function gefalleneWochen(log: PracticeLog, theorie: TheoryLog): number {
   const wochen = new Set<string>()
@@ -150,6 +191,6 @@ export function gefalleneWochen(log: PracticeLog, theorie: TheoryLog): number {
     if (!Number.isNaN(t)) wochen.add(weekKey(new Date(t)))
   }
   let n = 0
-  for (const w of wochen) if (wochenTreffer(log, theorie, w).summe >= GEGNER_HP) n += 1
+  for (const w of wochen) if (istGefallen(log, theorie, w)) n += 1
   return n
 }
