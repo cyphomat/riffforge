@@ -30,7 +30,7 @@ export function DarstellungPanel() {
 
   return (
     <section>
-      <h2 className="rule mb-1 mt-9">Darstellung</h2>
+      <h2 className="rule mb-1 mt-9 wide:mt-8">Darstellung</h2>
       <p className="text-[14px] leading-relaxed text-muted">
         Dunkel für den Abend, hell für Tageslicht. <b className="text-fg">Auto</b> folgt dem
         Gerät. Gilt nur für diesen Browser.

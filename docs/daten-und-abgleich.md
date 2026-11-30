@@ -16,6 +16,10 @@
   *Löschen* hielt Daniel ihn auf dem iPhone für verschwunden — wer ein
   Datenrepo hat, benutzt es, und für den ist der Abgleich der Hauptweg und
   die Datei der Nebenweg. *Löschen* bleibt in beiden Fällen das Letzte.
+  **Sichern steht am Handy direkt unter den Zahlen.** Hinter Darstellung,
+  Gitarren und Einmessen fand es niemand, der nicht danach suchte. Die erste
+  Spalte (am Handy oben, breit links) hält deshalb die Daten, die zweite die
+  Einstellungen und ganz unten *Löschen*.
 - **In die Cloud geht es über das Teilen-Menü, nicht über Anbieter-APIs**
   (`lib/ui/datei-ausgeben.ts`). Ein Knopf deckt iCloud Drive, Google Drive und
   Dropbox ab, ohne Konto, Token oder neuen Host. Lehnt das Gerät die Datei ab
