@@ -169,29 +169,12 @@ export function DataManager() {
         )}
       </section>
 
-      <DarstellungPanel />
-      <SaisonalPanel />
-
-      {/* Nach „Alles löschen" neu einhängen: die Liste ist dann wieder die Standardliste. */}
-      <GitarrenPanel key={`gitarren-${loeschRunde}`} />
-
-      <InstallPanel />
-
-      <UpdatePanel />
-
-      {/* Nach „Alles löschen" neu einhängen — die Einmessung ist mitgelöscht,
-          und das Panel soll das auch zeigen. */}
-      <EinmessenPanel key={`einmessen-${loeschRunde}`} />
-
-      </div>
-
-      <div className="spalte">
       {eingerichtet && (
         <SyncPanel onChanged={nachAbgleich} onConfigured={setEingerichtet} />
       )}
 
       <section>
-        <h2 className={`rule mb-1 ${eingerichtet ? "mt-9" : "mt-8"}`}>Sichern</h2>
+        <h2 className="rule mb-1 mt-9">Sichern</h2>
         <p className="mb-3 text-[13px] leading-relaxed text-dim">
           Eine Datei mit Übungs-Log und beantworteten Wissensfragen. Heb sie in iCloud
           Drive, Google Drive oder Dropbox auf — dann überlebt sie Browser- und
@@ -309,6 +292,23 @@ export function DataManager() {
           </div>
         </details>
       )}
+
+      </div>
+
+      <div className="spalte">
+      <DarstellungPanel />
+      <SaisonalPanel />
+
+      {/* Nach „Alles löschen" neu einhängen: die Liste ist dann wieder die Standardliste. */}
+      <GitarrenPanel key={`gitarren-${loeschRunde}`} />
+
+      <InstallPanel />
+
+      <UpdatePanel />
+
+      {/* Nach „Alles löschen" neu einhängen — die Einmessung ist mitgelöscht,
+          und das Panel soll das auch zeigen. */}
+      <EinmessenPanel key={`einmessen-${loeschRunde}`} />
 
       <section>
         <h2 className="rule mb-1 mt-9">Löschen</h2>
