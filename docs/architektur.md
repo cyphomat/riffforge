@@ -63,6 +63,8 @@
 | `lib/theory/hals-trainer.ts` | Der Griffbrett-Trainer als Rechnung: 72 Stellen × 2 Richtungen, FSRS |
 | `lib/theory/hals-id.ts` | Das Präfix `hals-` — damit der Trainer nicht als Wissen zählt |
 | `components/theory/effekt-lexikon.tsx` | Das Lexikon unter `/wissen/effekte`: Kette in vier Stationen, Filter, Einträge |
+| `lib/theory/schule.ts` | Die Schule: Namen und Adressen fremder Lektionsseiten (reine Daten), geprüft von `schule.test.ts` |
+| `components/theory/schule.tsx` | Die Linkliste unter `/wissen/schule` |
 | `components/theory/hals-trainer.tsx` | Der fünfte Eingang: Griffbrett-Trainer, `/griffbrett` |
 | `lib/theory/lick.ts` | Lead-Licks als Grammatik: Motiv, Entwicklung, Anlauf, Auflösung |
 | `lib/session/lead.ts` | Hängt das gerechnete Lick an einen Drill mit fester Nummer |

@@ -117,6 +117,9 @@ Komponente.
   prüft `effekte.test.ts`; der Delay-Rechner liest das Tempo des letzten Blocks aus dem
   Log (`letztesTempo`), das Lexikon schreibt nie hinein; Streitfälle stehen als `ausnahme` am Eintrag; Begründung
   in `docs/wissen-und-theorie.md`.
+- **Die Schule (`lib/theory/schule.ts`, `/wissen/schule`) verlinkt nur fremde Lektionsseiten,**
+  nie eine Datei; Tabs, Audio und Video kommen nicht ins Repo, nichts landet im Log;
+  Begründung in `docs/wissen-und-theorie.md`.
 - **Die Gitarrenroulette (`lib/session/gitarren.ts`) würfelt einmal je Durchgang
   und nie in den Log.** Die Gitarre steht nur am Start, nicht in den Blöcken; das Rack gehört dem Gerät, unter zwei Gitarren zeigt die
   App nichts; Begründung in `docs/session-und-bildschirme.md`.

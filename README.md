@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2004%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2024%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -674,6 +674,15 @@ steht ein kleiner Rechner: Tempo eintippen, und die Zeiten für Viertel, Achtel
 und punktierte Achtel stehen da; vorbelegt ist das Tempo deines letzten Blocks.
 Es ist Nachschlagen, keine Abfrage: das Lexikon gibt keine Karten und schreibt
 nichts in den Log, es liest ihn nur für dieses Tempo.
+
+### Die Schule
+
+Auch unter *Wissen*: **/wissen/schule**, eine Linkliste zu 16 Lektionen der Reihe
+[ESP School of Metal Guitar](https://www.espguitars.com/videos?categories=esp-school-of-metal-guitar)
+mit Jamie Hunt und Pat Heath, auf Englisch, mit Video, Tabs und Backing Track.
+Vier Stile, zwölfmal im Stil einer Band. Verlinkt wird nur die Lektionsseite;
+Tabs und Audio bleiben bei ESP. Nichts davon zählt für Log oder Rang, und die
+Links brauchen Netz. Riffforge hat mit ESP nichts zu tun.
 
 ## Was das Mikrofon hört
 
