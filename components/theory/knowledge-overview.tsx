@@ -164,6 +164,9 @@ export function KnowledgeOverview() {
           <Link href="/wissen/effekte" className="btn btn-ghost btn-small mt-[9px] w-full">
             Pedale und Effekte — was wohin in die Kette gehört
           </Link>
+          <Link href="/wissen/schule" className="btn btn-ghost btn-small mt-[9px] w-full">
+            Die Schule — Lektionen mit Tabs und Backing Tracks
+          </Link>
         </section>
 
         <section>

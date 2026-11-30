@@ -244,3 +244,12 @@
   nicht auseinanderlaufen. Die Schwäche der Vorbelegung: „zuletzt gespielt“ kann ein
   langsames Warm-up sein. Als Alternative käme das höchste Tempo des Tages in Frage;
   das wäre eine eigene Regel im Log und wurde bisher nicht gebraucht.
+- **Die Schule verlinkt, sie kopiert nicht.** `lib/theory/schule.ts` hält zu
+  16 Lektionen der „ESP School of Metal Guitar" nur Name, Gruppe und die Adresse
+  der Lektionsseite. Tabs, Audio und Video gehören ihren Urhebern: nichts davon
+  kommt ins Repo oder in die App, und das Schema lässt keinen Link direkt auf
+  eine Datei zu. Keine Karten, kein Log, keine Zuordnung zu Drills: Was in den
+  Lektionen steckt, ist nicht durchgesehen, ein Hinweis am Drill wäre geraten.
+  Am 30.11.2026 trug jede der 16 Seiten ein Video, PDF-Tabs und einen Backing
+  Track; Videos, PDFs und Tracks selbst wurden nicht geprüft. Verschwinden die
+  Seiten, merkt das kein Test.
