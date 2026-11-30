@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-1998%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2004%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -791,6 +791,10 @@ ordinary websites after seven days without a visit. Home-screen apps are exempt
 
 Your practice log lives in `localStorage` on the device. No account, no server —
 as long as you set nothing else up, nothing leaves the browser.
+
+**To the cloud without GitHub:** on a phone, *Daten → Sichern* opens the share
+sheet — iCloud Drive (*Save to Files*), Google Drive or Dropbox. On a computer
+the app downloads the file and you move it into your cloud folder.
 
 Under **Daten** you can pull it out as JSON and put it back in — the practice
 log and the answered knowledge questions in one file. An import **adds rather

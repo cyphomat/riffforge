@@ -13,6 +13,7 @@ import {
   type Zusammenfuehrung,
 } from "@/lib/session/repertoire-datei"
 import { importiereRepertoire, repertoire } from "@/lib/storage/lokal"
+import { gibDatei } from "@/lib/ui/datei-ausgeben"
 import { NICHT_GESPEICHERT } from "./repertoire-formulare"
 import { Meldungen } from "./repertoire-meldungen"
 
@@ -21,23 +22,6 @@ interface Vorschau {
   exportiert: string
   datei: Repertoire
   ergebnis: Zusammenfuehrung
-}
-
-/**
- * The share sheet is the way out of an installed web app on iPhone and iPad. On
- * a desktop a plain download is what one expects.
- */
-function teilbar(datei: File): boolean {
-  return window.matchMedia("(pointer: coarse)").matches && Boolean(navigator.canShare?.({ files: [datei] }))
-}
-
-function herunterladen(datei: File) {
-  const url = URL.createObjectURL(datei)
-  const link = document.createElement("a")
-  link.href = url
-  link.download = datei.name
-  link.click()
-  setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
 
 function Bericht({ bericht }: { bericht: SongBericht }) {
@@ -88,18 +72,9 @@ export function RepertoireDatei({ anzahl, onGeaendert }: { anzahl: number; onGea
     const jetzt = new Date()
     const name = dateiName(jetzt)
     const datei = new File([dateiInhalt(repertoire(), jetzt)], name, { type: "application/json" })
-    if (teilbar(datei)) {
-      try {
-        await navigator.share({ files: [datei] })
-        setMeldung(`${name} weitergegeben.`)
-        return
-      } catch (grund) {
-        // Closing the sheet is a decision, not a failure.
-        if (grund instanceof Error && grund.name === "AbortError") return
-      }
-    }
-    herunterladen(datei)
-    setMeldung(`${name} heruntergeladen.`)
+    const ausgabe = await gibDatei(datei)
+    if (ausgabe === "abgebrochen") return
+    setMeldung(`${name} ${ausgabe === "geteilt" ? "weitergegeben" : "heruntergeladen"}.`)
   }
 
   const waehlen = async (datei: File | undefined) => {

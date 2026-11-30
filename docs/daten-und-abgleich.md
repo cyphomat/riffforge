@@ -16,6 +16,12 @@
   *Löschen* hielt Daniel ihn auf dem iPhone für verschwunden — wer ein
   Datenrepo hat, benutzt es, und für den ist der Abgleich der Hauptweg und
   die Datei der Nebenweg. *Löschen* bleibt in beiden Fällen das Letzte.
+- **In die Cloud geht es über das Teilen-Menü, nicht über Anbieter-APIs**
+  (`lib/ui/datei-ausgeben.ts`). Ein Knopf deckt iCloud Drive, Google Drive und
+  Dropbox ab, ohne Konto, Token oder neuen Host. Lehnt das Gerät die Datei ab
+  oder gibt es kein Teilen-Menü, wird heruntergeladen; wer das Menü schliesst,
+  hat nicht gesichert. Die Datei wird vor dem Teilen ohne `await` gebaut, weil
+  iOS das Menü nur direkt aus dem Tipp öffnet.
 - **Erinnern, aber selten.** `sollErinnern` verlangt *beides*: mindestens
   zwölf Einträge und vierzehn Tage seit der letzten Sicherung. Ohne je
   gesicherte Datei zählt die Zeit ab dem ältesten Eintrag, sonst bekäme

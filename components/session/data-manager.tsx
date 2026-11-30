@@ -28,6 +28,7 @@ import { merkeSicherung, zuletztGesichert } from "@/lib/storage/lokal"
 import { letzteKopie, sollErinnern, tageSeit } from "@/lib/backup-erinnerung"
 import { isConfigured, lastSynced, loadSettings } from "@/lib/sync/settings"
 import { MdFileDownload, MdFileUpload } from "react-icons/md"
+import { gibDatei, teilbar } from "@/lib/ui/datei-ausgeben"
 
 type Notice = { tone: "ok" | "err"; text: string } | null
 
@@ -53,6 +54,8 @@ export function DataManager() {
   // verschwunden hielt.
   const [eingerichtet, setEingerichtet] = useState(false)
   const [loeschRunde, setLoeschRunde] = useState(0)
+  // Erst im Browser bekannt: ob die Datei ins Teilen-Menü kann.
+  const [perTeilen, setPerTeilen] = useState(false)
   const fileRef = useRef<HTMLInputElement>(null)
 
   useEffect(() => {
@@ -62,6 +65,7 @@ export function DataManager() {
     setGesichert(zuletztGesichert())
     setAbgeglichen(lastSynced())
     setEingerichtet(isConfigured(loadSettings()))
+    setPerTeilen(teilbar(new File(["{}"], exportFilename(), { type: "application/json" })))
   }, [])
 
   const nachAbgleich = () => {
@@ -82,28 +86,25 @@ export function DataManager() {
 
   const days = practiceDays(log)
 
-  const download = () => {
+  // Bis zum Teilen-Menü läuft alles synchron: iOS öffnet es nur direkt aus dem Tipp.
+  const sichern = async () => {
+    setNotice(null)
     const inhalt = JSON.stringify(buildBackup(loadLog(), loadTheoryLog()), null, 2)
-    const blob = new Blob([inhalt], { type: "application/json" })
-    const url = URL.createObjectURL(blob)
-    const link = document.createElement("a")
-    link.href = url
-    link.download = exportFilename()
-    link.click()
-    // Erst freigeben, wenn der Browser den Download übernommen hat.
-    setTimeout(() => URL.revokeObjectURL(url), 1000)
+    const ausgabe = await gibDatei(new File([inhalt], exportFilename(), { type: "application/json" }))
+    if (ausgabe === "abgebrochen") return
     // Ab jetzt gibt es eine Datei. Der Abgleich merkt sich seinen eigenen
     // Zeitpunkt; die Erinnerung nimmt den jüngeren von beiden.
     merkeSicherung()
     setGesichert(new Date())
     const eintraege = `${log.results.length} ${log.results.length === 1 ? "Eintrag" : "Einträge"}`
     const antworten = `${theorie.answers.length} ${theorie.answers.length === 1 ? "Antwort" : "Antworten"}`
+    const was = theorie.answers.length > 0 ? `${eintraege} und ${antworten}` : eintraege
     setNotice({
       tone: "ok",
       text:
-        theorie.answers.length > 0
-          ? `${eintraege} und ${antworten} gesichert.`
-          : `${eintraege} gesichert.`,
+        ausgabe === "geteilt"
+          ? `${was} gesichert.`
+          : `${was} heruntergeladen. Leg die Datei jetzt in deine Cloud.`,
     })
   }
 
@@ -192,8 +193,9 @@ export function DataManager() {
       <section>
         <h2 className={`rule mb-1 ${eingerichtet ? "mt-9" : "mt-8"}`}>Sichern</h2>
         <p className="mb-3 text-[13px] leading-relaxed text-dim">
-          Eine JSON-Datei mit allem — Übungs-Log und beantwortete Wissensfragen. Leg sie
-          irgendwohin, wo sie einen Browserwechsel überlebt.
+          Eine Datei mit Übungs-Log und beantworteten Wissensfragen. Heb sie in iCloud
+          Drive, Google Drive oder Dropbox auf — dann überlebt sie Browser- und
+          Handywechsel. Ein Konto bei der App brauchst du dafür nicht.
         </p>
 
         {/* Die Erinnerung steht über dem Knopf, nicht als Banner quer durch
@@ -215,12 +217,18 @@ export function DataManager() {
         {/* Mit eingerichtetem Abgleich ist der der Hauptweg; die Datei wird
             erst wieder Bernstein, wenn auch er lange her ist. */}
         <button
-          onClick={download}
+          onClick={() => void sichern()}
           disabled={log.results.length === 0}
           className={`btn w-full ${eingerichtet && !erinnern ? "btn-ghost" : ""}`}
         >
-          <MdFileDownload className="h-[18px] w-[18px]" /> Exportieren
+          <MdFileDownload className="h-[18px] w-[18px]" />{" "}
+          {perTeilen ? "In deine Cloud sichern" : "Sicherung speichern"}
         </button>
+        <p className="mt-2 text-[13px] leading-relaxed text-dim">
+          {perTeilen
+            ? "Im Menü »In Dateien sichern« wählen (iPhone, für iCloud Drive) oder direkt deine Cloud-App."
+            : "Die Datei landet in den Downloads. Von dort in deinen Cloud-Ordner ziehen."}
+        </p>
         {gesichert && (
           <p className="mt-2 font-mono text-[13px] text-dim">
             zuletzt gesichert: {gesichert.toLocaleDateString("de-DE")}
@@ -231,7 +239,8 @@ export function DataManager() {
       <section>
         <h2 className="rule mb-1 mt-9">Einlesen</h2>
         <p className="mb-3 text-[13px] leading-relaxed text-dim">
-          Wird <b className="text-muted">dazugelegt</b>, nicht ersetzt. Was hier schon steht,
+          Wähl die Datei aus — auch direkt aus deiner Cloud. Sie wird{" "}
+          <b className="text-muted">dazugelegt</b>, nicht ersetzt. Was hier schon steht,
           bleibt — auch wenn die Datei älter ist.
         </p>
 
@@ -308,7 +317,7 @@ export function DataManager() {
           Wissensfragen, das Repertoire (das steht in keiner Sicherung), die beiden
           Antworten vom ersten Start — und trennt einen eingerichteten Abgleich samt
           Token. Was im Datenrepo liegt, bleibt dort. Danach
-          ist die App in diesem Browser wie frisch installiert. Vorher exportieren.
+          ist die App in diesem Browser wie frisch installiert. Vorher sichern.
         </p>
         {confirmClear ? (
           <div className="flex gap-[9px]">
