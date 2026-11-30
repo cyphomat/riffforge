@@ -149,6 +149,7 @@
 | `lib/ui/feuer.ts` | Die Rechnung des Pixelfeuers: Palette, Feld, ein Schritt. Rein, der Zufall kommt von aussen. |
 | `components/ui/pixel-feuer.tsx` | Zeichnet das Feuer auf eine Canvas; nur auf *Heute*, nicht bei „Bewegung reduzieren" |
 | `lib/ui/session-wache.ts` | Ob ein Block läuft; die Navigation fragt dann vor dem Verlassen |
+| `lib/ui/datei-ausgeben.ts` | Eine Datei übergeben: am Handy ans Teilen-Menü (so kommt sie in iCloud, Drive oder Dropbox), sonst als Download |
 | `lib/ui/darstellung.ts` | Hell, dunkel oder Auto: die Regel, und das Skript, das sie vor dem ersten Anstrich setzt |
 | `components/session/darstellung-panel.tsx` | Die Wahl dazu, auf *Daten* |
 | `lib/backup-erinnerung.ts` | Wann eine Sicherung fällig ist. Rein, getestet. |
