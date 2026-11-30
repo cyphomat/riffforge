@@ -316,9 +316,10 @@
   nur für Screenreader. Vorher war der Fortschritt ein 4-px-Strich mit grauer Zahl darunter und der Lohn die
   dunkelste Zeile.
 - **Die Zugabe ist Ton auf Tippen** (`zugabe.ts`, `zugabe-knopf.tsx`): auf dem Abschluss-Zettel, einmal, ohne
-  Klick, nie in der Session. Gespielt wird, was Noten hat: der zuletzt geübte Song, sonst ein Advents-Riff, vom
-  Tag gewählt. Drills mit reiner Tabulatur haben keine Noten. Ein Riffbuch gibt es nicht, es bräuchte
-  einen gespeicherten „gehört"-Stand.
+  Klick, nie in der Session. Gespielt wird, was Noten hat: der zuletzt geübte Song, sonst ein Song oder ein
+  Advents-Riff aus einem schon geöffneten Türchen, vom Tag gewählt. Drills mit reiner Tabulatur haben keine
+  Noten. Die Probe am Board spielt immer den ersten Song. Beides hält die Türchen zu: ein Advents-Riff soll
+  man nicht kennen, bevor man es geöffnet hat.
 - **Das Rampenlicht ist reine Anzeige** (`rampenlicht.tsx`): ein Tipp auf eine verdiente Gitarre im Rack,
   Pfeiltasten blättern, Esc schließt. Es bewegt sich nichts, auch bei normaler Bewegung nicht; der
   Hintergrund ist deckend, damit der Name lesbar bleibt.
