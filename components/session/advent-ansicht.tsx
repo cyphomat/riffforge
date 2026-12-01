@@ -100,14 +100,16 @@ export function AdventAnsicht() {
   const t = gewaehlt === null ? null : TUERCHEN.find((x) => x.nr === gewaehlt && x.nr <= stand.offen)
 
   return (
-    <div className="px-4 pb-10 pt-6">
+    <div className="huelle pt-6">
       <h1 className="display text-[30px] leading-none text-fg">Advent</h1>
       <p className="mt-3 text-[14px] leading-snug text-muted">
-        {imDezember
-          ? `${stand.offen} von ${TUERCHEN_ANZAHL} Türchen offen. Ein Übungstag im Dezember öffnet das nächste; was du verpasst, holst du nach.`
-          : stand.offen > 0
-            ? `So ging der Advent ${stand.jahr} aus: ${stand.offen} von ${TUERCHEN_ANZAHL} Türchen. Der nächste beginnt am 1. Dezember.`
-            : "Der Advent beginnt am 1. Dezember. Dann öffnet jeder Übungstag ein Türchen."}
+        {imDezember && stand.offen === 0
+          ? `Noch sind alle ${TUERCHEN_ANZAHL} Türchen zu. Das erste geht nach deiner ersten Session im Dezember auf; was du verpasst, holst du nach.`
+          : imDezember
+            ? `${stand.offen} von ${TUERCHEN_ANZAHL} Türchen offen. Ein Übungstag im Dezember öffnet das nächste; was du verpasst, holst du nach.`
+            : stand.offen > 0
+              ? `So ging der Advent ${stand.jahr} aus: ${stand.offen} von ${TUERCHEN_ANZAHL} Türchen. Der nächste beginnt am 1. Dezember.`
+              : "Der Advent beginnt am 1. Dezember. Dann öffnet jeder Übungstag ein Türchen."}
       </p>
 
       <ol className="mt-5 grid grid-cols-6 gap-[6px]" aria-label="Türchen">
