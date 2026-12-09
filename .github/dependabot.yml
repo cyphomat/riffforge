@@ -1,0 +1,12 @@
+# Hält die GitHub Actions aktuell: neue Versionen kommen als Pull Request.
+# Die Actions hängen an Commits, nicht an Tags; Dependabot aktualisiert den
+# Commit und den Versionskommentar daneben zusammen.
+# Für npm bewusst nichts: Next, TypeScript und Linter werden von Hand gehoben
+# (Reihenfolge und Überschreibungen stehen in docs/lieferung-und-werkzeugkette.md),
+# und `pnpm audit` meldet Sicherheitslücken ohnehin wöchentlich über audit.yml.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly

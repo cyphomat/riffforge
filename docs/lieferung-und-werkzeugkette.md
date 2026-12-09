@@ -55,7 +55,10 @@
   mit `pnpm install` fremden Code aus und bekommt nur `contents: read`.
   Actions hängen an Commit-Hashes mit der Fassung als Kommentar — ein Tag
   lässt sich nachträglich verschieben. Wer eine Action hebt, holt den Hash
-  der neuen Fassung, statt auf den Tag zurückzufallen.
+  der neuen Fassung, statt auf den Tag zurückzufallen. Dependabot
+  (`.github/dependabot.yml`) schlägt neue Fassungen wöchentlich als Pull
+  Request vor und tauscht Hash und Kommentar zusammen; für npm ist er bewusst
+  aus, die hebt man von Hand.
   Beim Heben die Eingaben alt gegen neu vergleichen, nicht nur die
   Versionsnummer: `upload-pages-artifact` v5 lässt versteckte Dateien weg,
   also auch die `.nojekyll`, an der `_next` hängen könnte — deshalb steht
