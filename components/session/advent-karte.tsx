@@ -30,7 +30,7 @@ export function AdventKarte({ log }: { log: PracticeLog }) {
         {stand.offen} von {TUERCHEN_ANZAHL} Türchen offen
       </p>
       <p className="mt-2 text-[13.5px] leading-snug text-muted">
-        {fertig ? "Alle Türchen sind auf." : "Jeder Übungstag im Dezember öffnet das nächste. Verpasste holst du nach."}
+        {fertig ? "Alle Türchen sind auf." : "Ein Übungstag öffnet bis zu drei. Verpasste holst du nach."}
       </p>
       <Link href="/advent" className="btn btn-ghost btn-small mt-3 w-full">
         Zu den Türchen ›

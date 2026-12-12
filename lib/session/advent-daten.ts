@@ -233,5 +233,5 @@ export const TUERCHEN: Tuerchen[] = [
   { nr: 21, art: "riff", riff: RIFFE.adventskranz },
   { nr: 22, art: "plektrum", plektrum: plektrum("sternenstaub", "Sternenstaub", "#e8c23a", "std", "Das glänzende Plektrum vor dem Fest.", "gold") },
   { nr: 23, art: "riff", riff: RIFFE.mitternacht },
-  { nr: 24, art: "aufnaeher", titel: "Alle Türchen auf", text: "Vierundzwanzig Türchen, vierundzwanzig Übungstage. Der Roadie hängt dir den Kranz an die Kutte." },
+  { nr: 24, art: "aufnaeher", titel: "Alle Türchen auf", text: "Vierundzwanzig Türchen, keins mehr zu. Der Roadie hängt dir den Kranz an die Kutte." },
 ]

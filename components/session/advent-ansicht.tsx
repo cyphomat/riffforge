@@ -77,8 +77,7 @@ function Inhalt({ t }: { t: Tuerchen }) {
 const ART: Record<Tuerchen["art"], string> = { tipp: "Tipp", plektrum: "Plektrum", riff: "Riff", aufnaeher: "Aufnäher" }
 
 /**
- * Die 24 Türchen. Offen ist, wer so viele Übungstage im Dezember hat, wie die
- * Nummer sagt (`lib/session/advent.ts`); nichts wird gespeichert. Außerhalb des
+ * Die 24 Türchen. Wie viele offen sind, rechnet `lib/session/advent.ts`; nichts wird gespeichert. Außerhalb des
  * Dezembers steht der letzte Advent, wie er ausging.
  */
 export function AdventAnsicht() {
@@ -104,12 +103,12 @@ export function AdventAnsicht() {
       <h1 className="display text-[30px] leading-none text-fg">Advent</h1>
       <p className="mt-3 text-[14px] leading-snug text-muted">
         {imDezember && stand.offen === 0
-          ? `Noch sind alle ${TUERCHEN_ANZAHL} Türchen zu. Das erste geht nach deiner ersten Session im Dezember auf; was du verpasst, holst du nach.`
+          ? `Noch sind alle ${TUERCHEN_ANZAHL} Türchen zu. Eine Session öffnet bis zu drei, nie über das heutige Datum hinaus.`
           : imDezember
-            ? `${stand.offen} von ${TUERCHEN_ANZAHL} Türchen offen. Ein Übungstag im Dezember öffnet das nächste; was du verpasst, holst du nach.`
+            ? `${stand.offen} von ${TUERCHEN_ANZAHL} Türchen offen. Ein Übungstag öffnet bis zu drei, nie über das heutige Datum hinaus.`
             : stand.offen > 0
               ? `So ging der Advent ${stand.jahr} aus: ${stand.offen} von ${TUERCHEN_ANZAHL} Türchen. Der nächste beginnt am 1. Dezember.`
-              : "Der Advent beginnt am 1. Dezember. Dann öffnet jeder Übungstag ein Türchen."}
+              : "Der Advent beginnt am 1. Dezember. Dann öffnet jeder Übungstag bis zu drei Türchen."}
       </p>
 
       <ol className="mt-5 grid grid-cols-6 gap-[6px]" aria-label="Türchen">
