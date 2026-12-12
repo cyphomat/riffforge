@@ -1,4 +1,5 @@
 import { delayMs } from "../theory/effekte"
+import { baueAmpModell } from "./amp"
 
 /**
  * Das Board klingt: Pedale und ein Amp zwischen den Tönen eines Songs und dem
@@ -9,9 +10,9 @@ import { delayMs } from "../theory/effekte"
  * Metronom, die Klicks, die Hörfragen und das Stimmgerät bleiben trocken, denn
  * wer sein Timing misst, will keinen Hall auf dem Klick.
  *
- * Was hier steht, ist eine Näherung: eine Sättigungskurve statt einer Röhre,
- * ein Filter statt einer Box. Es soll nach Pedal und Amp klingen, nicht nach
- * einem bestimmten.
+ * Was hier steht, ist eine Näherung: die Pedale sind einfache Bausteine, der Amp
+ * ist ein errechnetes Modell (`amp.ts`). Es soll nach Pedal und Amp klingen,
+ * nicht nach einem bestimmten.
  */
 
 export type Klang =
@@ -158,26 +159,11 @@ export function baueBoard(
     }
   }
 
+  const abbauer: Array<() => void> = []
   const amp = (a: AmpKlang): Stufe => {
-    const eing = neu(ctx.createBiquadFilter())
-    eing.type = "highpass"
-    eing.frequency.value = 90
-    const mitten = neu(ctx.createBiquadFilter())
-    mitten.type = "peaking"
-    mitten.frequency.value = 700
-    mitten.gain.value = a.mitten
-    const form = neu(ctx.createWaveShaper())
-    form.curve = sattigung(a.gain)
-    form.oversample = "4x"
-    const box = neu(ctx.createBiquadFilter())
-    box.type = "lowpass"
-    box.frequency.value = a.hoehen
+    const eing = neu(ctx.createGain())
     const aus = neu(ctx.createGain())
-    aus.gain.value = 0.7
-    eing.connect(mitten)
-    mitten.connect(form)
-    form.connect(box)
-    box.connect(aus)
+    abbauer.push(baueAmpModell(ctx, eing, aus, a))
     return { eingang: eing, ausgang: aus }
   }
 
@@ -200,6 +186,7 @@ export function baueBoard(
       }
       o.disconnect()
     }
+    for (const ab of abbauer) ab()
     for (const k of knoten) k.disconnect()
     // Der Eingang gehört dem Aufrufer; hier wird nur die Strecke zum Board gelöst.
     try {
