@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2025%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2030%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -447,7 +447,8 @@ Blöcke, Riffe im Zieltempo und richtige Antworten nehmen ihm etwas, jede Quelle
 nur bis zu ihrem Deckel. Fällt er, zeigt der Abschluss-Zettel die Siegkarte;
 saubere Blöcke in Folge ergeben eine **Combo**. Im Dezember gibt es den
 **Advent**: 24 Türchen mit Mini-Riffen, Plektren, Tipps und zwei Aufnähern. Ein
-Übungstag öffnet bis zu drei, nie vor ihrem Datum; acht reichen für alle.
+Übungstag öffnet bis zu drei, nie vor ihrem Datum; acht reichen für alle. Die
+Riffe fügen sich Teil für Teil zu einem eigenen Song.
 
 Am **Board** hängen Pedale und Amps, die Songs und Riffe in der Wiedergabe färben
 (nicht das Metronom). Es gibt kein Gold: Ein Stück kommt, wenn eine **Quest**

@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest"
-import { adventAufnaeherTage, adventJahr, adventStand, adventTage, offeneTuerchen } from "../advent"
+import { SONG_TEILE, adventAufnaeherTage, adventJahr, adventSong, adventStand, adventTage, naechsteSession, offeneTuerchen } from "../advent"
 import {
   AUFNAEHER_TUERCHEN,
   TUERCHEN,
@@ -111,6 +111,36 @@ describe("Welche Türchen offen sind", () => {
   it("erkennt den Dezember", () => {
     expect(adventJahr("2026-12-01")).toBe(2026)
     expect(adventJahr("2026-11-30")).toBeNull()
+  })
+})
+
+describe("Die nächste Session", () => {
+  it("öffnet heute bis zu drei, wenn noch nicht geübt ist", () => {
+    expect(naechsteSession(log(), "2026-12-12")).toEqual({ wann: "heute", anzahl: 3 })
+    expect(naechsteSession(log(), "2026-12-02")).toEqual({ wann: "heute", anzahl: 2 })
+  })
+
+  it("zählt nach einer Session auf morgen", () => {
+    expect(naechsteSession(log("2026-12-12"), "2026-12-12")).toEqual({ wann: "morgen", anzahl: 3 })
+  })
+
+  it("schweigt, wenn nichts mehr aufgehen kann", () => {
+    expect(naechsteSession(log(...dezember(24)), "2026-12-25")).toBeNull()
+    expect(naechsteSession(log(), "2026-11-30")).toBeNull()
+  })
+})
+
+describe("Der Advents-Song", () => {
+  it("fehlt vor dem ersten Riff-Türchen", () => {
+    expect(adventSong(2)).toBeNull()
+  })
+
+  it("wächst Teil für Teil und hält das Raster ein", () => {
+    expect(adventSong(3)?.teile).toBe(1)
+    const ganz = adventSong(24)!
+    expect(ganz.teile).toBe(SONG_TEILE.length)
+    expect(ganz.song.takte).toBe(SONG_TEILE.reduce((n, r) => n + r.song.takte, 0))
+    expect(pruefeSong(ganz.song)).toEqual([])
   })
 })
 

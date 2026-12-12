@@ -1,3 +1,4 @@
+import { ACHTEL_JE_TAKT, abstaendeOf, notenwerteOf, toeneOf, type Song, type SongNote } from "@/lib/theory/song"
 import { AUFNAEHER_TUERCHEN, TUERCHEN, TUERCHEN_ANZAHL, type AdventRiff, type Tuerchen } from "./advent-daten"
 import { dayKey } from "./progress"
 import type { PracticeLog } from "./types"
@@ -102,4 +103,45 @@ export function adventAufnaeherTage(log: PracticeLog): Record<number, string> {
     }
   }
   return aus
+}
+
+/**
+ * Wie viele Türchen die nächste Session öffnet, und ob das noch heute ist.
+ * `heute` ist der ISO-Tag im Dezember. Null, wenn nichts mehr aufgehen kann.
+ */
+export function naechsteSession(log: PracticeLog, heute: string): { wann: "heute" | "morgen"; anzahl: number } | null {
+  const jahr = adventJahr(heute)
+  if (jahr === null) return null
+  const geuebt = adventTage(log, jahr).includes(heute)
+  const tag = Number(heute.slice(8)) + (geuebt ? 1 : 0)
+  if (tag > 31) return null
+  const offen = offeneTuerchen(log, jahr)
+  const anzahl = Math.min(offen + TUERCHEN_JE_TAG, tag, TUERCHEN_ANZAHL) - offen
+  return anzahl > 0 ? { wann: geuebt ? "morgen" : "heute", anzahl } : null
+}
+
+/** Die Riffe aller Türchen in Reihenfolge: die Teile des Songs. */
+export const SONG_TEILE: AdventRiff[] = TUERCHEN.flatMap((t) => (t.art === "riff" ? [t.riff] : []))
+
+export const SONG_TITEL = "Krawall im Stall"
+
+/**
+ * Der Advents-Song: die Riffe der offenen Türchen hintereinander. Er wächst mit
+ * jedem Riff-Türchen; null, solange keines offen ist. Länger als die vier Takte
+ * eines Lern-Songs, deshalb nur gerechnet und nie als Datensatz gespeichert.
+ */
+export function adventSong(offen: number): { song: Song; teile: number } | null {
+  const riffe = TUERCHEN.flatMap((t) => (t.art === "riff" && t.nr <= offen ? [t.riff] : []))
+  if (riffe.length === 0) return null
+  let takte = 0
+  const noten: SongNote[] = []
+  for (const r of riffe) {
+    for (const n of r.song.noten) noten.push({ ...n, start: n.start + takte * ACHTEL_JE_TAKT })
+    takte += r.song.takte
+  }
+  const rohling: Song = { grundton: "E", takte, noten, lernziel: { toene: [], abstaende: [], notenwerte: [] } }
+  return {
+    teile: riffe.length,
+    song: { ...rohling, lernziel: { toene: toeneOf(rohling), abstaende: abstaendeOf(rohling), notenwerte: notenwerteOf(rohling) } },
+  }
 }
