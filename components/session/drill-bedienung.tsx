@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react"
 import { MdPlayArrow, MdStop } from "react-icons/md"
 import type { AudioEngine } from "@/lib/audio/audio-engine"
 import { DrillPlayer } from "@/lib/audio/drill-player"
+import { aktivesBoard } from "@/lib/storage/board"
 import { figurVon } from "@/lib/theory/drill-spiel"
 
 /**
@@ -38,7 +39,7 @@ export function DrillBedienung({
   const [spielt, setSpielt] = useState(false)
   const [schleife, setSchleife] = useState(true)
   const [klick, setKlick] = useState(true)
-  const [player] = useState(() => new DrillPlayer(engine, { bpm, subdivision, schleife: true, klick: true, onEnde: () => setSpielt(false) }))
+  const [player] = useState(() => new DrillPlayer(engine, { bpm, subdivision, schleife: true, klick: true, amp: aktivesBoard().amp, onEnde: () => setSpielt(false) }))
 
   useEffect(() => () => player.dispose(), [player])
   useEffect(() => player.setBpm(bpm), [bpm, player])

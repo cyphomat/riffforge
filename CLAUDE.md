@@ -147,7 +147,7 @@ Komponente.
   Türchen, Fakten brauchen Quelle; nur auf
   *Heute* und `/advent`, nie in der Session; Begründung in `docs/marke-und-merch.md`.
 - **Das Board (`lib/session/board*.ts`, `lib/audio/board.ts`) färbt nur die Töne der Wiedergabe,
-  nie Metronom oder Klicks.** Besitz fällt über Quests aus dem Log (kein Gold, kein Kontostand),
+  nie Metronom oder Klicks.** Drills laufen nur durch den Amp, ohne Pedale. Besitz fällt über Quests aus dem Log (kein Gold, kein Kontostand),
   nur die Wahl (was aus ist, welcher Amp) gehört dem Gerät; die Reihenfolge ist die des
   Effektlexikons; Begründung in `docs/marke-und-merch.md`.
 - **Die Band (`lib/session/band.ts`) spielt nur im `SongPlayer`, nie im Block,** weil dort das Mikro

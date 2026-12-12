@@ -126,7 +126,8 @@
 | `lib/session/board.ts` | Das Board als Rechnung: Besitz, Wahl, Reihenfolge nach dem Effektlexikon, Kette für die Wiedergabe — rein |
 | `lib/session/quests-daten.ts`, `quests.ts` | Quests mit Lohn fürs Board; Fortschritt und Besitz fallen aus beiden Logs — rein |
 | `lib/session/zugabe.ts` | Welches Riff die Zugabe spielt: der zuletzt geübte Song, sonst ein Advents-Riff nach Tag |
-| `lib/audio/board.ts` | Das Board als Web-Audio-Kette (Sättigung, Chorus, Tremolo, Delay, Hall, Amp-Filter) am einen AudioContext |
+| `lib/audio/board.ts` | Das Board als Web-Audio-Kette (Sättigung, Chorus, Tremolo, Delay, Hall, Amp) am einen AudioContext |
+| `lib/audio/amp.ts` | Das Amp-Modell, errechnet: Tonabnehmer, drei Zerrstufen, Box als Impulsantwort; für Songs, Zugabe und Drills |
 | `lib/storage/board.ts` | `aktivesBoard()`: Besitz aus den Logs, Wahl vom Gerät, als Klang für den Player |
 | `components/session/board-ansicht.tsx` | Board und Quests auf dem Merch-Stand, mit Probe zum Hören |
 | `components/session/zugabe-knopf.tsx` | Zugabe auf dem Abschluss-Zettel |
