@@ -286,6 +286,10 @@
   zwei Aufnäher hinter 12 und 24. Die Riffe sind eigene Melodien auf der tiefen E- und der A-Saite; ihr
   Lernziel wird aus den Noten gerechnet (sie sind Schmuck, kein Lehrgang), `pruefeSong` prüft trotzdem das
   Raster. Fakten mit Quelle stehen nicht darin; was sich nicht belegen lässt, kommt nicht hinein.
+- **Die Wand und der Song.** `/advent` zeigt 24 Flightcases, die Nummern durcheinander (feste Reihenfolge),
+  offene tragen ein Pixelzeichen für den Inhalt, das Case von heute schimmert. Die acht Riffe sind Teile
+  eines Songs („Krawall im Stall“), der mit den Türchen wächst (`adventSong`): Ein Ziel trägt weiter als
+  acht lose Schnipsel.
 - **Nur auf *Heute* und auf `/advent`, nie in der Session, ohne Animation.** Die Aufnäher stehen erst
   verdient an der Kutte (Reihe *Anlässe*, Gruppe `advent`, ein Bild `aufnaeher-advent.png` für beide Stufen,
   gezeichnet von `tools/advent.mjs`).
