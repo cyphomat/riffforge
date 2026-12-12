@@ -277,11 +277,11 @@
 
 ## Advent
 
-- **Ein Türchen öffnet sich mit einem Übungstag im Dezember, gezählt wird nichts** (`lib/session/advent.ts`).
-  So viele Übungstage, wie die Nummer sagt: zwei Tage öffnen 1 und 2. Daraus folgt ohne eigene Regel,
-  dass ein verpasster Tag sich nachholen lässt, dass kein Türchen vor seinem Datum aufgeht (an einem
-  Kalendertag zählt höchstens ein Übungstag) und dass ein geöffnetes nie wieder zufällt (der Log ist
-  append-only). Außerhalb des Dezembers zeigt `/advent` den letzten Stand.
+- **Ein Übungstag im Dezember öffnet bis zu drei Türchen, gezählt wird nichts** (`lib/session/advent.ts`),
+  aber keines vor seinem Datum. Vorher war es eines je Übungstag: dann brauchte Türchen 24 fast tägliches
+  Üben, das passt nicht zum Alltag. So reichen acht Übungstage, ein verpasster Tag lässt sich nachholen
+  und ein geöffnetes Türchen fällt nie wieder zu (der Log ist append-only). Außerhalb des Dezembers zeigt
+  `/advent` den letzten Stand.
 - **Die 24 sind Daten** (`advent-daten.ts`), gemischt: 8 Mini-Riffe, 8 Plektren, 6 Tipps mit „Warum" und
   zwei Aufnäher hinter 12 und 24. Die Riffe sind eigene Melodien auf der tiefen E- und der A-Saite; ihr
   Lernziel wird aus den Noten gerechnet (sie sind Schmuck, kein Lehrgang), `pruefeSong` prüft trotzdem das

@@ -142,7 +142,7 @@ Komponente.
   der getragene, und nur auf dem Gerät.** Bedingungen zählen nur, was passiert ist (kein Vorschaden, kein
   Kartenstand, kein Timing), keine belohnt Menge; Begründung in `docs/marke-und-merch.md`.
 - **Der Advent (`lib/session/advent.ts`, `advent-daten.ts`) fällt aus dem Log und wird nicht
-  gespeichert.** Ein Übungstag im Dezember öffnet ein Türchen, verpasste holt man nach; die
+  gespeichert.** Ein Übungstag im Dezember öffnet bis zu drei Türchen, keines vor seinem Datum; die
   Türchen sind Daten, ihre Riffe gehen durch `pruefeSong` und erklingen anderswo erst bei offenem
   Türchen, Fakten brauchen Quelle; nur auf
   *Heute* und `/advent`, nie in der Session; Begründung in `docs/marke-und-merch.md`.

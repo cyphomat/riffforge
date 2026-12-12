@@ -5,13 +5,11 @@ import type { PracticeLog } from "./types"
 /**
  * Der Advent: vierundzwanzig Türchen, geöffnet durch Übungstage im Dezember.
  *
- * Wie der Gurt wird nichts gespeichert. Ein Türchen öffnet sich, wenn so viele
- * Tage des Dezembers geübt wurden, wie seine Nummer sagt: zwei Übungstage
- * öffnen Türchen 1 und 2. Damit gilt dreierlei ohne eigene Regel:
+ * Wie der Gurt wird nichts gespeichert. Ein Übungstag öffnet bis zu drei
+ * Türchen, aber keines vor seinem Datum. Damit gilt:
  *
- *  - Ein verpasster Tag lässt sich nachholen, ohne dass etwas verfällt.
- *  - Ein Türchen, dessen Datum noch nicht erreicht ist, bleibt zu — an einem
- *    Kalendertag zählt höchstens ein Übungstag.
+ *  - Acht Übungstage reichen für alle vierundzwanzig; täglich üben muss niemand.
+ *  - Wer Tage verpasst, holt sie nach, ohne dass etwas verfällt.
  *  - Der Log ist append-only, also fällt ein geöffnetes Türchen nie wieder zu.
  *
  * Gezählt wird nach Gerätezeit, wie bei Serie und Kalender.
@@ -30,9 +28,21 @@ export function adventTage(log: PracticeLog, jahr: number): string[] {
   return [...tage].sort()
 }
 
-/** Wie viele Türchen offen sind: Übungstage im Dezember, höchstens 24. */
+/** So viele Türchen öffnet ein Übungstag höchstens. */
+export const TUERCHEN_JE_TAG = 3
+
+/** Nach jedem Übungstag: wie viele Türchen dann offen sind. */
+function adventVerlauf(log: PracticeLog, jahr: number): { tag: string; offen: number }[] {
+  let offen = 0
+  return adventTage(log, jahr).map((tag) => {
+    offen = Math.min(offen + TUERCHEN_JE_TAG, Number(tag.slice(8)), TUERCHEN_ANZAHL)
+    return { tag, offen }
+  })
+}
+
+/** Wie viele Türchen offen sind. */
 export function offeneTuerchen(log: PracticeLog, jahr: number): number {
-  return Math.min(adventTage(log, jahr).length, TUERCHEN_ANZAHL)
+  return adventVerlauf(log, jahr).at(-1)?.offen ?? 0
 }
 
 export interface AdventStand {
@@ -79,15 +89,16 @@ export function offeneAdventRiffe(log: PracticeLog): AdventRiff[] {
 }
 
 /**
- * Die Tage, an denen die Aufnäher-Türchen aufgingen — der Tag des 12. und des
- * 24. Übungstags im Dezember, über alle Jahre im Log, der früheste gewinnt.
+ * Die Tage, an denen die Aufnäher-Türchen 12 und 24 aufgingen, über alle Jahre
+ * im Log, der früheste gewinnt.
  */
 export function adventAufnaeherTage(log: PracticeLog): Record<number, string> {
   const aus: Record<number, string> = {}
   for (const jahr of dezemberJahre(log)) {
-    const tage = adventTage(log, jahr)
+    const verlauf = adventVerlauf(log, jahr)
     for (const n of AUFNAEHER_TUERCHEN) {
-      if (tage.length >= n && !aus[n]) aus[n] = tage[n - 1]
+      const auf = verlauf.find((v) => v.offen >= n)
+      if (auf && !aus[n]) aus[n] = auf.tag
     }
   }
   return aus

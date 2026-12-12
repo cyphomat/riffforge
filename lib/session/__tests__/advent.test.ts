@@ -68,12 +68,17 @@ describe("Welche Türchen offen sind", () => {
     expect(offeneTuerchen(log("2026-11-30", "2027-01-02"), 2026)).toBe(0)
   })
 
-  it("ein Übungstag öffnet ein Türchen, zwei Übungen am selben Tag nur eines", () => {
-    expect(offeneTuerchen(log("2026-12-01", "2026-12-01"), 2026)).toBe(1)
+  it("ein Übungstag öffnet bis zu drei, zwei Übungen am selben Tag zählen einmal", () => {
+    expect(offeneTuerchen(log("2026-12-10", "2026-12-10"), 2026)).toBe(3)
   })
 
   it("verpasste Tage lassen sich nachholen: die Lücke kostet nichts", () => {
-    expect(offeneTuerchen(log("2026-12-01", "2026-12-05", "2026-12-09"), 2026)).toBe(3)
+    expect(offeneTuerchen(log("2026-12-10", "2026-12-15", "2026-12-19"), 2026)).toBe(9)
+  })
+
+  it("acht Übungstage reichen für alle", () => {
+    const acht = [3, 6, 9, 12, 15, 18, 21, 24].map((n) => dezember(24)[n - 1])
+    expect(offeneTuerchen(log(...acht), 2026)).toBe(24)
   })
 
   it("nie mehr als vierundzwanzig, auch mit 31 Übungstagen", () => {
@@ -93,8 +98,8 @@ describe("Welche Türchen offen sind", () => {
     expect(nachher.geoeffnet.map((t) => t.nr)).toEqual([1, 2, 3, 4, 5])
   })
 
-  it("öffnet kein Türchen vor seinem Datum: an einem Kalendertag höchstens eines", () => {
-    // Drei Übungstage bis zum 3. Dezember — Türchen 4 ist zu.
+  it("öffnet kein Türchen vor seinem Datum", () => {
+    expect(offeneTuerchen(log("2026-12-02"), 2026)).toBe(2)
     expect(offeneTuerchen(log("2026-12-01", "2026-12-02", "2026-12-03"), 2026)).toBe(3)
   })
 
@@ -110,13 +115,14 @@ describe("Welche Türchen offen sind", () => {
 })
 
 describe("Die Aufnäher des Advents", () => {
-  it("gehen am zwölften und am vierundzwanzigsten Übungstag auf", () => {
+  it("tragen den Tag, an dem Türchen 12 und 24 aufgingen", () => {
     const tage = adventAufnaeherTage(log(...dezember(24)))
     expect(tage).toEqual({ 12: "2026-12-12", 24: "2026-12-24" })
   })
 
   it("fehlen darunter", () => {
     expect(adventAufnaeherTage(log(...dezember(11)))).toEqual({})
+    expect(adventAufnaeherTage(log("2026-12-24"))).toEqual({})
   })
 
   it("stehen im Katalog erst, wenn sie verdient sind", () => {
