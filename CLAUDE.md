@@ -120,6 +120,8 @@ Komponente.
 - **Der Soundcheck (`lib/theory/soundcheck.ts`, `/wissen/soundcheck`) erklärt Regler nach Gehör,
   ohne Zahlenwerte,** und ist Nachschlagen wie das Lexikon; Begründung in
   `docs/wissen-und-theorie.md`.
+- **Stil-Sounds (`lib/theory/stile.ts`) zeigen fünf grobe Reglerstellungen je Stil, keine Zahlen und
+  keine Songs;** Begründung in `docs/wissen-und-theorie.md`.
 - **Die Schule (`lib/theory/schule.ts`, `/wissen/schule`) verlinkt nur fremde Lektionsseiten,**
   nie eine Datei; Tabs, Audio und Video kommen nicht ins Repo, nichts landet im Log;
   Begründung in `docs/wissen-und-theorie.md`.

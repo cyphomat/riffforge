@@ -218,7 +218,11 @@
   Zahlenstellungen, weil „Bass auf 4“ an keinem zweiten Amp stimmt; stattdessen
   zu viel, zu wenig und ein Hörtest. Keine Karten, kein Log. Der Inhalt ist
   Gitarren-Allgemeinwissen, weder per Quelle noch am Gerät geprüft. Geplant sind
-  danach Stil-Sounds und ein eigenes Rig.
+  danach ein eigenes Rig.
+- **Stil-Sounds sind Startpunkte, keine Originaleinstellungen.** `lib/theory/stile.ts`
+  stellt je Stil die Regler des Soundchecks auf eine von fünf Stellungen, weil ein
+  Knopfbild ohne Stellung nichts sagt und eine Zahl zu viel verspräche. Stile statt
+  Songs, weil Originaleinstellungen nicht belegbar sind. Am Gerät ungeprüft.
 - **Das Effektlexikon ist Nachschlagen, keine Abfrage.** `lib/theory/effekte.ts`
   hält 24 Einträge (Pedale, Amp, Loop, Box), `/wissen/effekte` zeigt sie; keine
   Karten, kein FSRS, nichts wird in den Log geschrieben. Das ist ein Gegenstück zu „Theorie gehört an den
