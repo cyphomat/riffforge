@@ -213,6 +213,12 @@
   Erwartungen anzupassen. Ohne Lernschritte, weil hier niemand nach zehn
   Minuten wiederkommt; das entspricht `Scheduler(learning_steps=(),
   relearning_steps=())`.
+- **Der Soundcheck erklärt nach Gehör.** `lib/theory/soundcheck.ts` hält Regler
+  (Amp und fünf Pedale) und „Es klingt …“-Fälle, `/wissen/soundcheck` zeigt sie. Keine
+  Zahlenstellungen, weil „Bass auf 4“ an keinem zweiten Amp stimmt; stattdessen
+  zu viel, zu wenig und ein Hörtest. Keine Karten, kein Log. Der Inhalt ist
+  Gitarren-Allgemeinwissen, weder per Quelle noch am Gerät geprüft. Geplant sind
+  danach Stil-Sounds und ein eigenes Rig.
 - **Das Effektlexikon ist Nachschlagen, keine Abfrage.** `lib/theory/effekte.ts`
   hält 24 Einträge (Pedale, Amp, Loop, Box), `/wissen/effekte` zeigt sie; keine
   Karten, kein FSRS, nichts wird in den Log geschrieben. Das ist ein Gegenstück zu „Theorie gehört an den
