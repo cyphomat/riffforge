@@ -117,6 +117,9 @@ Komponente.
   prüft `effekte.test.ts`; der Delay-Rechner liest das Tempo des letzten Blocks aus dem
   Log (`letztesTempo`), das Lexikon schreibt nie hinein; Streitfälle stehen als `ausnahme` am Eintrag; Begründung
   in `docs/wissen-und-theorie.md`.
+- **Der Soundcheck (`lib/theory/soundcheck.ts`, `/wissen/soundcheck`) erklärt Regler nach Gehör,
+  ohne Zahlenwerte,** und ist Nachschlagen wie das Lexikon; Begründung in
+  `docs/wissen-und-theorie.md`.
 - **Die Schule (`lib/theory/schule.ts`, `/wissen/schule`) verlinkt nur fremde Lektionsseiten,**
   nie eine Datei; Tabs, Audio und Video kommen nicht ins Repo, nichts landet im Log;
   Begründung in `docs/wissen-und-theorie.md`.

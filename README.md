@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2035%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2039%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -675,6 +675,13 @@ steht ein kleiner Rechner: Tempo eintippen, und die Zeiten für Viertel, Achtel
 und punktierte Achtel stehen da; vorbelegt ist das Tempo deines letzten Blocks.
 Es ist Nachschlagen, keine Abfrage: das Lexikon gibt keine Karten und schreibt
 nichts in den Log, es liest ihn nur für dieses Tempo.
+
+### Soundcheck
+
+Das Lexikon sagt, wo ein Pedal hängt, **/wissen/soundcheck** sagt, wie man dreht:
+eine Grundstellung in sechs Schritten, acht Fälle von „es klingt matschig“ bis
+„Palm Mutes ohne Druck“ und je Regler an Amp und Pedalen, woran man zu viel und
+zu wenig hört, samt Hörtest. Ohne Zahlen zum Abschreiben, ohne Log.
 
 ### Die Schule
 
