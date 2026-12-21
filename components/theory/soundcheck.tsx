@@ -37,6 +37,11 @@ export function Soundcheck() {
           Wie man Amp und Pedale dreht. Keine Zahlen zum Abschreiben, weil kein Amp wie der andere ist:
           drehen, spielen, hinhören.
         </p>
+        <p className="mt-2 text-[14.5px]">
+          <Link href="/wissen/soundcheck/stile" className="text-stahl underline-offset-2 hover:underline">
+            Stil-Sounds: Startpunkte für sechs Spielarten
+          </Link>
+        </p>
       </section>
 
       <section>
