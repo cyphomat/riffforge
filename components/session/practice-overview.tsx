@@ -220,12 +220,6 @@ export function PracticeOverview() {
 
       <AnlassBanner />
 
-      <RoadieHeute log={log} />
-
-      <WochengegnerKarte log={log} />
-
-      <AdventKarte log={log} />
-
       <div className="mt-3 flex items-center gap-2">
         <span className="font-mono text-[13px] uppercase tracking-[0.08em] text-dim">oder</span>
         {EXTRA_LENGTHS.map((length) => (
@@ -327,6 +321,10 @@ export function PracticeOverview() {
       </div>
 
       <div className="spalte">
+      {/* Was nur zeitweise da ist — der Drop vom Roadie, der Gegner der Woche,
+          der Advent — steht neben dem Plakat statt darunter. Unter dem
+          Startknopf hatten vier Karten in vier Stilen die eigentlichen Wege
+          zwei Bildschirme nach unten geschoben. */}
       {hasHistory && (
         <>
           <h2 className="rule mt-9 mb-3">Bisher</h2>
@@ -341,7 +339,15 @@ export function PracticeOverview() {
               unter dem Rückblick, weit weg von *Bisher*. */}
           <h2 className="rule mb-3 mt-9">Übungstage</h2>
           <PracticeCalendar log={log} />
+        </>
+      )}
 
+      <RoadieHeute log={log} />
+      <WochengegnerKarte log={log} />
+      <AdventKarte log={log} />
+
+      {hasHistory && (
+        <>
 
           {tracked.length > 0 && (
             <>
