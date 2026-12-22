@@ -51,6 +51,11 @@ export function Soundcheck() {
           </Link>
         </p>
         <p className="mt-2 text-[14.5px]">
+          <Link href="/wissen/gitarre" className="text-stahl underline-offset-2 hover:underline">
+            Die Gitarre selbst: Regler, Pickup-Schalter, Boost, Killswitch
+          </Link>
+        </p>
+        <p className="mt-2 text-[14.5px]">
           <Link href="/wissen/soundcheck/rig" className="text-stahl underline-offset-2 hover:underline">
             Mein Rig: nur deine Geräte zeigen
           </Link>
