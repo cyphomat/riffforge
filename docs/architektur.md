@@ -64,7 +64,9 @@
 | `lib/theory/hals-id.ts` | Das Präfix `hals-` — damit der Trainer nicht als Wissen zählt |
 | `components/theory/effekt-lexikon.tsx` | Das Lexikon unter `/wissen/effekte`: Kette in vier Stationen, Filter, Einträge |
 | `components/theory/soundcheck.tsx` | Die Seite `/wissen/soundcheck`: Grundstellung, „Es klingt …“, Regler je Gerät |
-| `components/theory/stil-sounds.tsx` | Die Seite `/wissen/soundcheck/stile`: eine Karte je Stil |
+| `components/theory/stil-sounds.tsx` | Die Seite `/wissen/soundcheck/stile`: eine Karte je Stil, gefiltert nach Rig |
+| `components/theory/rig-editor.tsx` | Die Seite `/wissen/soundcheck/rig`: Geräte ankreuzen, Namen eintragen |
+| `components/theory/use-rig.ts` | Liest das Rig erst nach dem Mount (statischer Export) |
 | `components/theory/pixel-knopf.tsx` | Der Pixel-Drehknopf zum Ansehen, als SVG |
 | `lib/theory/schule.ts` | Die Schule: Namen und Adressen fremder Lektionsseiten (reine Daten), geprüft von `schule.test.ts` |
 | `components/theory/schule.tsx` | Die Linkliste unter `/wissen/schule` |
@@ -88,6 +90,7 @@
 | `lib/session/letztes-tempo.ts` | Das Tempo des zuletzt gespielten Blocks aus dem Log, nach Zeitstempel; `null` außerhalb der Grenzen. Rein |
 | `lib/theory/effekte.ts` | Das Pedal- und Effektlexikon: Einträge mit Platz in der Signalkette (reine Daten), geprüft von `effekte.test.ts` |
 | `lib/theory/soundcheck.ts` | Regler und Klangprobleme (reine Daten), geprüft von `soundcheck.test.ts` |
+| `lib/session/rig.ts` | Mein Rig: welche Soundcheck-Geräte da sind und wie sie heißen, Filter — rein; gespeichert wird in `lokal.ts` (nur dieses Gerät, `mga.rig.v1`) |
 | `lib/theory/stile.ts` | Stil-Sounds: Reglerstellungen je Stil (reine Daten), geprüft von `stile.test.ts` |
 | `lib/theory/noten-karten.ts` | Wissenskarten mit Notenbild: Antwort aus dem Bild gerechnet, Bilder als echte `Song`-Daten |
 | `lib/session/gitarren.ts` | Die Gitarrenroulette: Rack-Schema, Standardliste, Würfeln je Durchgang — rein |
