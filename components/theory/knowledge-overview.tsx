@@ -25,6 +25,14 @@ import { appendAnswers, loadTheoryLog } from "@/lib/storage/theory-log"
 /** Wie viele Fragen eine Runde unter *Wissen* umfasst. */
 const RUNDE = 6
 
+const WEITER = [
+  { href: "/griffbrett", titel: "Griffbrett", text: "Den Hals Stelle für Stelle lernen." },
+  { href: "/wissen/effekte", titel: "Pedale und Effekte", text: "Was wohin in die Kette gehört." },
+  { href: "/wissen/gitarre", titel: "Die Gitarre", text: "Regler, Pickup-Schalter, Boost, Killswitch." },
+  { href: "/wissen/soundcheck", titel: "Soundcheck", text: "Wie man Amp und Pedale dreht." },
+  { href: "/wissen/schule", titel: "Die Schule", text: "Lektionen mit Tabs und Backing Tracks." },
+]
+
 function Stat({ value, label, sub }: { value: string | number; label: string; sub?: string }) {
   return (
     <div className="stat">
@@ -158,21 +166,29 @@ export function KnowledgeOverview() {
               Karten begonnen sind.
             </p>
           )}
-          <Link href="/griffbrett" className="btn btn-ghost btn-small mt-[9px] w-full">
-            Griffbrett-Trainer — den Hals Stelle für Stelle
-          </Link>
-          <Link href="/wissen/effekte" className="btn btn-ghost btn-small mt-[9px] w-full">
-            Pedale und Effekte — was wohin in die Kette gehört
-          </Link>
-          <Link href="/wissen/gitarre" className="btn btn-ghost btn-small mt-[9px] w-full">
-            Die Gitarre selbst — Regler, Pickup-Schalter, Boost, Killswitch
-          </Link>
-          <Link href="/wissen/soundcheck" className="btn btn-ghost btn-small mt-[9px] w-full">
-            Soundcheck — wie man Amp und Pedale dreht
-          </Link>
-          <Link href="/wissen/schule" className="btn btn-ghost btn-small mt-[9px] w-full">
-            Die Schule — Lektionen mit Tabs und Backing Tracks
-          </Link>
+        </section>
+
+        {/* Die fünf Unterseiten als Zeilen statt als fünf graue Knöpfe mit
+            Satz-Beschriftung unter dem Startknopf: Kurztitel vorn, eine Zeile
+            dazu, überall dieselbe Form. */}
+        <section>
+          <h2 className="rule mb-3 mt-8">Mehr lernen</h2>
+          <ul className="flex flex-col gap-[9px]">
+            {WEITER.map(({ href, titel, text }) => (
+              <li key={href}>
+                <Link
+                  href={href}
+                  className="flex items-center justify-between gap-3 border border-line bg-panel px-[15px] py-3 transition-colors hover:border-akzent"
+                >
+                  <span className="min-w-0">
+                    <span className="display block text-[20px] text-fg">{titel}</span>
+                    <span className="mt-0.5 block text-[13.5px] leading-snug text-muted">{text}</span>
+                  </span>
+                  <span className="flex-none text-muted" aria-hidden>›</span>
+                </Link>
+              </li>
+            ))}
+          </ul>
         </section>
 
         <section>
