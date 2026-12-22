@@ -2,6 +2,7 @@
 
 import { z } from "zod"
 import { BOX_STANDARD, GRUNDTOENE, LAGEN, type LickBox } from "@/lib/session/lead"
+import { LEERES_RIG, rigSchema, type Rig } from "@/lib/session/rig"
 import { STANDARD_GITARREN, gitarrenSchema, type Gitarre } from "@/lib/session/gitarren"
 import { gehoert, LEERES_BUCH, riffbuchSchema, type Riffbuch } from "@/lib/session/riffbuch"
 import {
@@ -45,6 +46,7 @@ const SAISONAL_KEY = "mga.saisonal.v1"
 const VERSTECKT_KEY = "mga.saisonal-versteckt.v1"
 const SESSION_KEY = "mga.session-stand.v1"
 const GITARREN_KEY = "mga.gitarren.v1"
+const RIG_KEY = "mga.rig.v1"
 const DROP_KEY = "mga.drop-gesehen.v1"
 const BOARD_KEY = "mga.board.v1"
 const RIFFBUCH_KEY = "mga.riffbuch.v1"
@@ -53,7 +55,7 @@ const REPERTOIRE_KEY = "mga.repertoire.v1"
 const REPERTOIRE_KAPUTT_KEY = `${REPERTOIRE_KEY}.broken`
 
 /** Alle Schlüssel dieses Moduls. `clearLokal` muss jeden erwischen. */
-const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, BACKPATCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY]
+const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, RIG_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, BACKPATCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY]
 
 function lesen(key: string): string | null {
   if (typeof window === "undefined") return null
@@ -297,6 +299,26 @@ export function gitarren(): Gitarre[] {
 
 export function merkeGitarren(liste: Gitarre[]): void {
   schreiben(GITARREN_KEY, JSON.stringify(gitarrenSchema.parse(liste)))
+}
+
+/**
+ * Mein Rig (`lib/session/rig.ts`): welche Soundcheck-Geräte vorhanden sind.
+ * Gehört dem Gerät, wie die Gitarren, und wird nicht abgeglichen. Kein oder
+ * kaputter Eintrag heißt leeres Rig: der Soundcheck zeigt dann alles.
+ */
+export function rig(): Rig {
+  const roh = lesen(RIG_KEY)
+  if (!roh) return LEERES_RIG
+  try {
+    const geprueft = rigSchema.safeParse(JSON.parse(roh))
+    return geprueft.success ? geprueft.data : LEERES_RIG
+  } catch {
+    return LEERES_RIG
+  }
+}
+
+export function merkeRig(neu: Rig): void {
+  schreiben(RIG_KEY, JSON.stringify(rigSchema.parse(neu)))
 }
 
 /** Zurück auf die Standardliste: der Eintrag wird entfernt, nicht überschrieben. */

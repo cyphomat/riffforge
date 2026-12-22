@@ -1,4 +1,9 @@
+"use client"
+
 import Link from "next/link"
+import { useState } from "react"
+import { useRig } from "@/components/theory/use-rig"
+import { geraetTitel, zeigeGeraet } from "@/lib/session/rig"
 import { GERAETE, GRUNDSTELLUNG, PROBLEME, REGLER, REGLER_BY_ID, type Regler } from "@/lib/theory/soundcheck"
 
 const GERAET_LABEL = Object.fromEntries(GERAETE.map((g) => [g.value, g.label])) as Record<string, string>
@@ -28,6 +33,9 @@ function Eintrag({ regler }: { regler: Regler }) {
 }
 
 export function Soundcheck() {
+  const rig = useRig()
+  const [alles, setAlles] = useState(false)
+  const aktiv = alles ? [] : rig
   return (
     <div className="huelle-breit">
       <section className="card winkel mt-6">
@@ -41,6 +49,16 @@ export function Soundcheck() {
           <Link href="/wissen/soundcheck/stile" className="text-stahl underline-offset-2 hover:underline">
             Stil-Sounds: Startpunkte für sechs Spielarten
           </Link>
+        </p>
+        <p className="mt-2 text-[14.5px]">
+          <Link href="/wissen/soundcheck/rig" className="text-stahl underline-offset-2 hover:underline">
+            Mein Rig: nur deine Geräte zeigen
+          </Link>
+          {rig.length > 0 && (
+            <button type="button" onClick={() => setAlles(!alles)} className="ml-3 text-dim underline-offset-2 hover:underline">
+              {alles ? "Nur mein Rig" : "Alles zeigen"}
+            </button>
+          )}
         </p>
       </section>
 
@@ -56,11 +74,16 @@ export function Soundcheck() {
       <section>
         <h2 className="rule mb-3 mt-8">Es klingt …</h2>
         <div className="space-y-[9px] wide:grid wide:grid-cols-2 wide:items-start wide:gap-[9px] wide:space-y-0">
-          {PROBLEME.map((problem) => (
+          {PROBLEME.map((problem) => ({
+            problem,
+            schritte: problem.schritte.filter((s) => zeigeGeraet(aktiv, REGLER_BY_ID.get(s.regler)!.geraet)),
+          }))
+            .filter(({ schritte }) => schritte.length > 0)
+            .map(({ problem, schritte }) => (
             <details key={problem.id} className="border border-line bg-panel p-3">
               <summary className="cursor-pointer font-mono text-[14px] text-akzent">{problem.name}</summary>
               <ol className="mt-3 list-decimal space-y-2 pl-5 text-[14.5px] leading-relaxed text-fg">
-                {problem.schritte.map((s) => {
+                {schritte.map((s) => {
                   const regler = REGLER_BY_ID.get(s.regler)!
                   return (
                     <li key={s.regler}>
@@ -77,9 +100,9 @@ export function Soundcheck() {
         </div>
       </section>
 
-      {GERAETE.map((geraet) => (
+      {GERAETE.filter((g) => zeigeGeraet(aktiv, g.value)).map((geraet) => (
         <section key={geraet.value}>
-          <h2 className="rule mb-3 mt-8">{geraet.label}</h2>
+          <h2 className="rule mb-3 mt-8">{geraetTitel(rig, geraet.value)}</h2>
           <p className="mb-3 text-[13px] text-dim">
             <Link href={`/wissen/effekte#${geraet.lexikon}`} className="text-stahl underline-offset-2 hover:underline">
               Platz in der Signalkette
