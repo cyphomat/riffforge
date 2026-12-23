@@ -1,7 +1,9 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import { MdCasino, MdMusicNote, MdTune } from "react-icons/md"
+import { StylophoneHinweis } from "@/components/theory/stylophone-panel"
+import { merkeStylophone, mitStylophone } from "@/lib/storage/lokal"
 import { Stimmgeraet } from "./stimmgeraet"
 
 interface StartGitarreProps {
@@ -22,6 +24,13 @@ interface StartGitarreProps {
  */
 export function StartGitarre({ gitarre, sieben, onAndere, onWeiter }: StartGitarreProps) {
   const [stimmen, setStimmen] = useState(false)
+  const [stylophone, setStylophone] = useState(false)
+  useEffect(() => setStylophone(mitStylophone()), [])
+
+  const stylophoneUmschalten = () => {
+    merkeStylophone(!stylophone)
+    setStylophone(!stylophone)
+  }
 
   return (
     <div className="huelle pt-8">
@@ -46,6 +55,19 @@ export function StartGitarre({ gitarre, sieben, onAndere, onWeiter }: StartGitar
           <MdTune className="h-[16px] w-[16px]" /> {stimmen ? "Stimmen zu" : "Erst stimmen"}
         </button>
       </div>
+
+      <button
+        onClick={stylophoneUmschalten}
+        aria-pressed={stylophone}
+        className={`btn btn-small mt-[9px] w-full py-3 ${stylophone ? "" : "btn-ghost"}`}
+      >
+        {stylophone ? "Ich übe mit dem Stylophone ✓" : "Ich übe mit dem Stylophone"}
+      </button>
+      {stylophone && (
+        <div className="mt-[9px]">
+          <StylophoneHinweis />
+        </div>
+      )}
 
       {stimmen && (
         <section className="mt-6">

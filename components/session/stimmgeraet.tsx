@@ -121,9 +121,12 @@ export function Stimmgeraet({
         </header>
       )}
 
-      <div className="mt-4 empty:hidden">
-        <StylophoneHinweis />
-      </div>
+      {/* Embedded, the start screen already carries the line. */}
+      {!eingebettet && (
+        <div className="mt-4 empty:hidden">
+          <StylophoneHinweis />
+        </div>
+      )}
 
       <div className="mt-5 flex gap-[9px]" role="group" aria-label="Stimmung">
         {(["sechs", "sieben"] as const).map((s) => (

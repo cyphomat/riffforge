@@ -674,7 +674,8 @@ nothing to the log, it only reads it for that tempo.
 
 If you practise along on a Stylophone GEN X-2, **/wissen/stylophone** shows every
 control and four settings as a panel. With the switch there, songs, the tuner and
-listening questions get a line on how to set it up.
+listening questions get a line on how to set it up. The session's start screen
+carries the same switch when the guitar roulette is on.
 
 ### Soundcheck
 
