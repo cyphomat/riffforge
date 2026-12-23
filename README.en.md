@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2043%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2057%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -669,6 +669,12 @@ entry has a small calculator: type a tempo and it shows the times for quarter,
 eighth and dotted-eighth notes; it starts at the tempo of your last block. It is
 for looking things up, not for quizzing: the reference adds no cards and writes
 nothing to the log, it only reads it for that tempo.
+
+### Stylophone
+
+If you practise along on a Stylophone GEN X-2, **/wissen/stylophone** shows every
+control and four settings as a panel. With the switch there, songs, the tuner and
+listening questions get a line on how to set it up.
 
 ### Soundcheck
 

@@ -1,5 +1,6 @@
 "use client"
 
+import { StylophoneHinweis } from "@/components/theory/stylophone-panel"
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { MdArrowBack, MdMic, MdMicOff } from "react-icons/md"
@@ -119,6 +120,10 @@ export function Stimmgeraet({
           </p>
         </header>
       )}
+
+      <div className="mt-4 empty:hidden">
+        <StylophoneHinweis />
+      </div>
 
       <div className="mt-5 flex gap-[9px]" role="group" aria-label="Stimmung">
         {(["sechs", "sieben"] as const).map((s) => (

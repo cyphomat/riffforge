@@ -66,6 +66,8 @@
 | `components/theory/soundcheck.tsx` | Die Seite `/wissen/soundcheck`: Grundstellung, „Es klingt …“, Regler je Gerät |
 | `components/theory/stil-sounds.tsx` | Die Seite `/wissen/soundcheck/stile`: eine Karte je Stil, gefiltert nach Rig |
 | `components/theory/gitarre-seite.tsx` | Die Seite `/wissen/gitarre`: Volume, Tone, Pickup-Schalter, Boost, Killswitch |
+| `components/theory/stylophone-seite.tsx` | Die Seite `/wissen/stylophone`: Schalter, vier Einstellungen, alle Regler |
+| `components/theory/stylophone-panel.tsx` | Das Bedienfeld des Stylophones und die Zeile *Stylophone einstellen* bei Songs, Stimmgerät und Hörfragen (nur mit Schalter) |
 | `components/theory/rig-editor.tsx` | Die Seite `/wissen/soundcheck/rig`: Geräte ankreuzen, Namen eintragen |
 | `components/theory/use-rig.ts` | Liest das Rig erst nach dem Mount (statischer Export) |
 | `components/theory/pixel-knopf.tsx` | Der Pixel-Drehknopf zum Ansehen, als SVG |
@@ -93,6 +95,7 @@
 | `lib/theory/soundcheck.ts` | Regler und Klangprobleme (reine Daten), geprüft von `soundcheck.test.ts` |
 | `lib/session/rig.ts` | Mein Rig: welche Soundcheck-Geräte da sind und wie sie heißen, Filter — rein; gespeichert wird in `lokal.ts` (nur dieses Gerät, `mga.rig.v1`) |
 | `lib/theory/gitarre.ts` | Regler und Schalter an der Gitarre (reine Daten), geprüft von `gitarre.test.ts` |
+| `lib/theory/stylophone.ts` | Regler und Einstellungen des Stylophone GEN X-2 (reine Daten), geprüft von `stylophone.test.ts` |
 | `lib/theory/stile.ts` | Stil-Sounds: Reglerstellungen je Stil (reine Daten), geprüft von `stile.test.ts` |
 | `lib/theory/noten-karten.ts` | Wissenskarten mit Notenbild: Antwort aus dem Bild gerechnet, Bilder als echte `Song`-Daten |
 | `lib/session/gitarren.ts` | Die Gitarrenroulette: Rack-Schema, Standardliste, Würfeln je Durchgang — rein |
