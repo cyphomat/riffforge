@@ -25,12 +25,15 @@ export function SongAnsicht({
   bpm,
   engine,
   blockLaeuft,
+  ohneHinweis,
 }: {
   song: Song
   /** Das Tempo des Blocks, wie es das Metronom gerade hat. */
   bpm: number
   engine: AudioEngine
   blockLaeuft: boolean
+  /** The Stylophone mode brings its own line. */
+  ohneHinweis?: boolean
 }) {
   const [namen, setNamen] = useState(true)
   const [klingend, setKlingend] = useState<number[]>([])
@@ -47,7 +50,7 @@ export function SongAnsicht({
           Tonnamen
         </button>
       </div>
-      <StylophoneHinweis />
+      {!ohneHinweis && <StylophoneHinweis />}
       <NotenMitTab song={song} mitNamen={namen} klingend={blockLaeuft ? [] : klingend} />
       {blockLaeuft ? (
         <p className="text-[13px] text-dim">Anhören ist in der Pause und vor dem Los da — im Block läuft das Metronom.</p>

@@ -11,6 +11,7 @@ import { kalenderwoche, wochen, type Woche } from "@/lib/session/rueckblick"
 import { loadTheoryLog } from "@/lib/storage/theory-log"
 import { THEORY_CARDS } from "@/lib/theory/cards"
 import { SIEBEN_DRILLS } from "@/lib/session/drills-sieben"
+import { STYLOPHONE_DRILLS } from "@/lib/session/drills-stylophone"
 import { briefingFor, TONE_CLASS, TONE_LABEL, type BriefingTone } from "@/lib/session/briefing"
 import {
   daysPractisedInLast,
@@ -32,10 +33,10 @@ import { PixelFeuer, ZELLE } from "@/components/ui/pixel-feuer"
 import { Onboarding } from "@/components/session/onboarding"
 import { PracticeCalendar } from "@/components/session/practice-calendar"
 import { Welcome } from "@/components/session/welcome"
-import { gitarren, merkeWillkommen, repertoire, saitenBuch, willkommenGesehen } from "@/lib/storage/lokal"
+import { gitarren, merkeWillkommen, mitStylophone, repertoire, saitenBuch, willkommenGesehen } from "@/lib/storage/lokal"
 import { saitenZeilen, type SaitenZeile } from "@/lib/session/saiten"
 import { EMPTY_LOG, TECHNIQUE_LABELS, type BlockKind, type PracticeLog, type SessionBlock } from "@/lib/session/types"
-import { MdGridOn, MdLinearScale, MdMusicNote, MdTune } from "react-icons/md"
+import { MdGridOn, MdLinearScale, MdMusicNote, MdPiano, MdTune } from "react-icons/md"
 
 const EXTRA_LENGTHS = [10, 25]
 
@@ -82,6 +83,7 @@ export function PracticeOverview() {
   const [woche, setWoche] = useState<Woche | null>(null)
   const [vorwoche, setVorwoche] = useState<Woche | null>(null)
   const [saiten, setSaiten] = useState<SaitenZeile[]>([])
+  const [stylophone, setStylophone] = useState(false)
 
   useEffect(() => {
     const gelesen = loadLog()
@@ -104,6 +106,7 @@ export function PracticeOverview() {
     setWoche(fenster.at(-1) ?? null)
     setVorwoche(fenster.length > 1 ? fenster.at(-2)! : null)
     setSaiten(saitenZeilen(gelesen, saitenBuch(), gitarren().map((g) => g.name)))
+    setStylophone(mitStylophone())
     setLoaded(true)
   }, [])
 
@@ -135,7 +138,7 @@ export function PracticeOverview() {
   // Beide Kataloge: der Sieben-Saiter schreibt in denselben Log, und was
   // gespielt wurde, gehört in den Fortschritt — gefiltert wird ohnehin auf
   // das, was Versuche hat.
-  const tracked = [...DRILLS, ...SIEBEN_DRILLS]
+  const tracked = [...DRILLS, ...SIEBEN_DRILLS, ...STYLOPHONE_DRILLS]
     .filter((drill) => drill.kind !== "warmup")
     .map((drill) => {
       const progress = progressFor(log, drill.id)
@@ -250,6 +253,11 @@ export function PracticeOverview() {
         <Link href="/griffbrett" className="btn btn-ghost w-full flex-col gap-1 px-1 py-3">
           <MdGridOn className="h-[18px] w-[18px]" /> Griffbrett
         </Link>
+        {stylophone && (
+          <Link href="/stylophone" className="btn btn-ghost col-span-2 w-full flex-col gap-1 px-1 py-3">
+            <MdPiano className="h-[18px] w-[18px]" /> Stylophone
+          </Link>
+        )}
       </div>
 
       {/* Der Eingang zum Merch-Stand: eine Zeile unter den Nebenwegen, kein

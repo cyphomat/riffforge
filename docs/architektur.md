@@ -95,6 +95,11 @@
 | `lib/theory/soundcheck.ts` | Regler und Klangprobleme (reine Daten), geprüft von `soundcheck.test.ts` |
 | `lib/session/rig.ts` | Mein Rig: welche Soundcheck-Geräte da sind und wie sie heißen, Filter — rein; gespeichert wird in `lokal.ts` (nur dieses Gerät, `mga.rig.v1`) |
 | `lib/theory/gitarre.ts` | Regler und Schalter an der Gitarre (reine Daten), geprüft von `gitarre.test.ts` |
+| `lib/theory/tasten.ts` | Die 25 Tasten des Stylophones (C bis C) |
+| `lib/session/drills-stylophone.ts` | Stylophone-Katalog, bewusst weder in `DRILLS` noch in `ALLE_DRILLS_BY_ID` |
+| `lib/session/stylophone.ts` | Die Stylophone-Session: drei Blöcke, derselbe Log |
+| `components/session/stylophone-runner.tsx` | Die Seite `/stylophone` |
+| `components/theory/klaviatur.tsx` | Klaviatur mit den Tönen der Übung und ihrer Reihenfolge |
 | `lib/theory/stylophone.ts` | Regler und Einstellungen des Stylophone GEN X-2 (reine Daten), geprüft von `stylophone.test.ts` |
 | `lib/theory/stile.ts` | Stil-Sounds: Reglerstellungen je Stil (reine Daten), geprüft von `stile.test.ts` |
 | `lib/theory/noten-karten.ts` | Wissenskarten mit Notenbild: Antwort aus dem Bild gerechnet, Bilder als echte `Song`-Daten |

@@ -4,6 +4,9 @@ import { useCallback, useEffect, useRef, useState } from "react"
 import { BeatIndicator } from "@/components/session/beat-indicator"
 import { MicPanel } from "@/components/session/mic-panel"
 import { DrillBedienung } from "@/components/session/drill-bedienung"
+import { Klaviatur } from "@/components/theory/klaviatur"
+import { StylophoneFeld } from "@/components/theory/stylophone-panel"
+import { UEBEN } from "@/lib/theory/stylophone"
 import { SongAnsicht } from "@/components/session/song-ansicht"
 import { TabView } from "@/components/session/tab-view"
 import { RepertoireNotizen, RepertoireStand } from "@/components/session/repertoire-block"
@@ -390,8 +393,27 @@ export function BlockRunner({ block, index, total, onComplete }: BlockRunnerProp
       </div>
 
       <div className="spalte space-y-5">
+      {drill.tasten && (
+        <>
+          {/* A song already shows its notes below; its keys are a sequence without the beat. */}
+          <Klaviatur schritte={drill.tasten} takt={!drill.song} />
+          <details className="border border-line px-3 py-2">
+            <summary className="kicker cursor-pointer text-stahl">Stylophone einstellen</summary>
+            <div className="mt-2">
+              <StylophoneFeld einstellung={UEBEN} />
+            </div>
+          </details>
+        </>
+      )}
+
       {drill.song && (
-        <SongAnsicht song={drill.song} bpm={metronome.bpm} engine={engine} blockLaeuft={timer.isRunning} />
+        <SongAnsicht
+          song={drill.song}
+          bpm={metronome.bpm}
+          engine={engine}
+          blockLaeuft={timer.isRunning}
+          ohneHinweis={!!drill.tasten}
+        />
       )}
 
       {drill.tab && !drill.song && <TabView tab={drill.tab} />}

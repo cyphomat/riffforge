@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2057%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2072%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -676,6 +676,10 @@ If you practise along on a Stylophone GEN X-2, **/wissen/stylophone** shows ever
 control and four settings as a panel. With the switch there, songs, the tuner and
 listening questions get a line on how to set it up. The session's start screen
 carries the same switch when the guitar roulette is on.
+
+With the switch on, *Heute* shows a **Stylophone** button: its own eight-minute session
+(warm-up, technique, riff) with a keyboard instead of tablature. It counts as a practice
+day, but not towards the guitar patches.
 
 ### Soundcheck
 
