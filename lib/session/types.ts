@@ -1,5 +1,6 @@
 import { z } from "zod"
 import type { Song } from "@/lib/theory/song"
+import type { Einstellung } from "@/lib/theory/stylophone"
 import type { Schritt } from "@/lib/theory/tasten"
 import type { RepertoireStelle } from "./repertoire-session"
 
@@ -69,6 +70,8 @@ export interface Drill {
   song?: Song
   /** Stylophone drills only: one entry per metronome click, or the keys of a song. */
   tasten?: Schritt[]
+  /** Stylophone drills only: the sound this one is meant for. Practice setting if absent. */
+  klang?: Einstellung["id"]
 }
 
 /** How the player felt about a round. Drives the next tempo. */

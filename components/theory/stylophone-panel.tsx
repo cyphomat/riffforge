@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { PixelKnopf } from "@/components/theory/pixel-knopf"
 import { mitStylophone } from "@/lib/storage/lokal"
-import { FELDER, REGLER, STELLUNGEN, UEBEN, type Einstellung } from "@/lib/theory/stylophone"
+import { EINSTELLUNGEN, FELDER, REGLER, STELLUNGEN, UEBEN, type Einstellung } from "@/lib/theory/stylophone"
 
 /** One setting as a panel: knobs in their four fields, switches below. */
 export function StylophoneFeld({ einstellung }: { einstellung: Einstellung }) {
@@ -47,6 +47,20 @@ export function StylophoneFeld({ einstellung }: { einstellung: Einstellung }) {
         <li className="border border-line px-[10px] py-1 font-mono text-[13px] text-dim">Strip {einstellung.strip}</li>
       </ul>
     </div>
+  )
+}
+
+/** The setting of one Stylophone drill. Open when it wants its own sound. */
+export function StylophoneKlang({ klang }: { klang?: Einstellung["id"] }) {
+  const einstellung = EINSTELLUNGEN.find((e) => e.id === klang) ?? UEBEN
+
+  return (
+    <details open={einstellung !== UEBEN} className="border border-line px-3 py-2">
+      <summary className="kicker cursor-pointer text-stahl">Sound · {einstellung.name}</summary>
+      <div className="mt-2">
+        <StylophoneFeld einstellung={einstellung} />
+      </div>
+    </details>
   )
 }
 
