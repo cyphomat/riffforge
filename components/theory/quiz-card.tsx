@@ -1,5 +1,6 @@
 "use client"
 
+import { StylophoneHinweis } from "@/components/theory/stylophone-panel"
 import { useState } from "react"
 import { Fretboard } from "@/components/theory/fretboard"
 import { AnkerHoeren, IntervallHoeren, SaiteHoeren } from "@/components/theory/intervall-hoeren"
@@ -154,6 +155,8 @@ export function QuizCard({ card, onAnswer, zaehler }: QuizCardProps) {
       {card.frage.art === "gehoert" && card.frage.leersaite && <SaiteHoeren saite={card.frage.leersaite} />}
 
       {card.frage.art === "gehoert" && card.frage.nachAnker && <AnkerHoeren halbtoene={card.frage.nachAnker} />}
+
+      {card.frage.art === "gehoert" && <StylophoneHinweis />}
 
       {(card.frage.art === "auswahl" || card.frage.art === "gehoert") && (
         // Zwölf Intervallnamen untereinander wären auf dem Handy eine Liste

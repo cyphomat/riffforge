@@ -4,6 +4,7 @@ import { useState } from "react"
 import { NotenMitTab } from "@/components/session/noten-view"
 import { SongBedienung } from "@/components/session/song-bedienung"
 import type { AudioEngine } from "@/lib/audio/audio-engine"
+import { StylophoneHinweis } from "@/components/theory/stylophone-panel"
 import type { Song } from "@/lib/theory/song"
 
 /**
@@ -46,6 +47,7 @@ export function SongAnsicht({
           Tonnamen
         </button>
       </div>
+      <StylophoneHinweis />
       <NotenMitTab song={song} mitNamen={namen} klingend={blockLaeuft ? [] : klingend} />
       {blockLaeuft ? (
         <p className="text-[13px] text-dim">Anhören ist in der Pause und vor dem Los da — im Block läuft das Metronom.</p>

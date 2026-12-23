@@ -53,9 +53,10 @@ const RIFFBUCH_KEY = "mga.riffbuch.v1"
 const BACKPATCH_KEY = "mga.backpatch.v1"
 const REPERTOIRE_KEY = "mga.repertoire.v1"
 const REPERTOIRE_KAPUTT_KEY = `${REPERTOIRE_KEY}.broken`
+const STYLOPHONE_KEY = "mga.stylophone.v1"
 
 /** Alle Schlüssel dieses Moduls. `clearLokal` muss jeden erwischen. */
-const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, RIG_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, BACKPATCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY]
+const OWN_KEYS = [GESICHERT_KEY, WILLKOMMEN_KEY, LICK_KEY, BOX_KEY, EINMESS_KEY, SAITEN_KEY, DARSTELLUNG_KEY, SAISONAL_KEY, VERSTECKT_KEY, SESSION_KEY, GITARREN_KEY, RIG_KEY, DROP_KEY, BOARD_KEY, RIFFBUCH_KEY, BACKPATCH_KEY, REPERTOIRE_KEY, REPERTOIRE_KAPUTT_KEY, STYLOPHONE_KEY]
 
 function lesen(key: string): string | null {
   if (typeof window === "undefined") return null
@@ -77,6 +78,15 @@ function schreiben(key: string, wert: string): boolean {
     /* Nicht schlimm — die Erinnerung kommt dann eben wieder. */
     return false
   }
+}
+
+/** Whether this device shows how to set up the Stylophone at exercises. */
+export function mitStylophone(): boolean {
+  return lesen(STYLOPHONE_KEY) === "an"
+}
+
+export function merkeStylophone(an: boolean): void {
+  schreiben(STYLOPHONE_KEY, an ? "an" : "aus")
 }
 
 /** Wann zuletzt eine Sicherungsdatei heruntergeladen wurde. */
