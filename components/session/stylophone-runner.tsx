@@ -1,14 +1,16 @@
 "use client"
 
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import Link from "next/link"
 import { MdArrowBack, MdMusicNote } from "react-icons/md"
 import { BlockRunner, type BlockOutcome } from "@/components/session/block-runner"
 import { useScrollTopOn } from "@/hooks/use-scroll-top"
 import { SessionSummary } from "@/components/session/session-summary"
-import { StylophoneFeld } from "@/components/theory/stylophone-panel"
+import { KlassikFeld, StylophoneFeld, StylophoneWahl } from "@/components/theory/stylophone-panel"
 import { buildStylophoneSession, naechsterStylophoneBlock } from "@/lib/session/stylophone"
 import { UEBEN } from "@/lib/theory/stylophone"
+import type { Geraet } from "@/lib/theory/tasten"
+import { stylophoneGeraet } from "@/lib/storage/lokal"
 import { appendResults, loadLog } from "@/lib/storage/practice-log"
 import { loadProfile } from "@/lib/storage/profile"
 import { EMPTY_LOG, type DrillResult, type PracticeLog, type SessionBlock } from "@/lib/session/types"
@@ -23,13 +25,16 @@ export function StylophoneRunner() {
   const [log, setLog] = useState<PracticeLog>(EMPTY_LOG)
   const [current, setCurrent] = useState(0)
   const [results, setResults] = useState<DrillResult[]>([])
+  const [geraet, setGeraet] = useState<Geraet | null>(null)
+  useEffect(() => setGeraet(stylophoneGeraet()), [])
   useScrollTopOn(`${blocks === null}|${current}`)
 
   const starten = () => {
+    if (!geraet) return
     const gelesen = loadLog()
     setStartLog(gelesen)
     setLog(gelesen)
-    setBlocks(buildStylophoneSession(gelesen, { profile: loadProfile() }).blocks)
+    setBlocks(buildStylophoneSession(gelesen, geraet, { profile: loadProfile() }).blocks)
     setCurrent(0)
     setResults([])
   }
@@ -56,8 +61,8 @@ export function StylophoneRunner() {
   }
 
   const verlaengern = () => {
-    if (!blocks) return
-    setBlocks([...blocks, naechsterStylophoneBlock(log, blocks.map((block) => block.drill.id))])
+    if (!blocks || !geraet) return
+    setBlocks([...blocks, naechsterStylophoneBlock(log, blocks.map((block) => block.drill.id), geraet)])
   }
 
   if (blocks === null) {
@@ -72,13 +77,20 @@ export function StylophoneRunner() {
           </p>
         </header>
 
-        <section className="mt-6">
-          <h2 className="rule mb-3">So einstellen</h2>
-          <StylophoneFeld einstellung={UEBEN} />
-        </section>
+        <div className="mt-6">
+          <StylophoneWahl geraet={geraet} onWahl={setGeraet} />
+        </div>
 
-        <button onClick={starten} className="btn mt-7 w-full py-5 text-[15px]">
-          <MdMusicNote className="h-[18px] w-[18px]" /> Session starten · 8 Min
+        {geraet && (
+          <section className="mt-6">
+            <h2 className="rule mb-3">So einstellen</h2>
+            {geraet === "klassik" ? <KlassikFeld /> : <StylophoneFeld einstellung={UEBEN} />}
+          </section>
+        )}
+
+        <button onClick={starten} disabled={!geraet} className="btn mt-7 w-full py-5 text-[15px]">
+          <MdMusicNote className="h-[18px] w-[18px]" />{" "}
+          {geraet ? "Session starten · 8 Min" : "Erst Gerät wählen"}
         </button>
         <Link href="/" className="btn btn-ghost btn-small mt-[9px] w-full py-3">
           <MdArrowBack className="h-[16px] w-[16px]" /> Zurück

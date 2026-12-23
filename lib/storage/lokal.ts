@@ -1,6 +1,7 @@
 "use client"
 
 import { z } from "zod"
+import type { Geraet } from "@/lib/theory/tasten"
 import { BOX_STANDARD, GRUNDTOENE, LAGEN, type LickBox } from "@/lib/session/lead"
 import { LEERES_RIG, rigSchema, type Rig } from "@/lib/session/rig"
 import { STANDARD_GITARREN, gitarrenSchema, type Gitarre } from "@/lib/session/gitarren"
@@ -80,13 +81,15 @@ function schreiben(key: string, wert: string): boolean {
   }
 }
 
-/** Whether this device shows how to set up the Stylophone at exercises. */
-export function mitStylophone(): boolean {
-  return lesen(STYLOPHONE_KEY) === "an"
+/** Which Stylophone is practised along on, if any. "an" is the first version's value. */
+export function stylophoneGeraet(): Geraet | null {
+  const roh = lesen(STYLOPHONE_KEY)
+  if (roh === "klassik") return "klassik"
+  return roh === "genx2" || roh === "an" ? "genx2" : null
 }
 
-export function merkeStylophone(an: boolean): void {
-  schreiben(STYLOPHONE_KEY, an ? "an" : "aus")
+export function merkeStylophone(geraet: Geraet | null): void {
+  schreiben(STYLOPHONE_KEY, geraet ?? "aus")
 }
 
 /** Wann zuletzt eine Sicherungsdatei heruntergeladen wurde. */

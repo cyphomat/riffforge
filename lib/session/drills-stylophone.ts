@@ -1,6 +1,6 @@
 import { midiAt } from "@/lib/theory/fretboard"
 import type { Schritt } from "@/lib/theory/tasten"
-import { TASTENZAHL } from "@/lib/theory/tasten"
+import { TASTENZAHL, aufTastatur, type Geraet } from "@/lib/theory/tasten"
 import type { Drill } from "./types"
 import { SONG_DRILLS } from "./drills-songs"
 
@@ -270,3 +270,28 @@ const songs: Drill[] = SONG_DRILLS.map(({ tab: _tab, ...drill }) => {
 })
 
 export const STYLOPHONE_DRILLS: Drill[] = [...eigene, ...songs]
+
+/** The pocket original has no expression strip, only a vibrato switch. */
+const KLASSIK: Record<string, Partial<Drill>> = {
+  "sty-tech-vibrato": {
+    goal: "Einen Ton vier Schläge halten und sauber liegen lassen",
+    cues: ["Vibratoschalter an", "Stift ruhig liegen lassen, ohne zu rutschen", "Erst am Ende abheben"],
+    vibrato: true,
+  },
+  "sty-riff-geisterbahn": {
+    goal: "Tritonus mit Wackeln, langsam und unheimlich",
+    cues: ["Vibratoschalter an", "Den Stift sofort wieder heben", "Die Pausen aushalten"],
+  },
+  "sty-riff-kellerdrache": { cues: ["Oktavschalter auf 1", "Jeder Ton kurz und böse", "Die Pausen aushalten"] },
+  "sty-riff-bassmarsch": { cues: ["Oktavschalter auf 1", "Gleich kurz antippen", "Die Pause ist Teil des Riffs"] },
+  "sty-riff-raumschiff": { cues: ["Die Wechsel sauber trennen", "Oben nicht langsamer werden"] },
+}
+
+/** The catalogue as playable on one device: moved by octaves, or left out. */
+export function drillsFuer(geraet: Geraet): Drill[] {
+  return STYLOPHONE_DRILLS.flatMap((drill) => {
+    const tasten = aufTastatur(drill.tasten!, geraet)
+    if (!tasten) return []
+    return [{ ...drill, tasten, geraet, ...(geraet === "klassik" ? KLASSIK[drill.id] : {}) }]
+  })
+}
