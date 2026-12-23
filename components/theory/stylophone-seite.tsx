@@ -5,7 +5,7 @@ import Link from "next/link"
 import { KlassikFeld, StylophoneFeld, StylophoneWahl } from "@/components/theory/stylophone-panel"
 import { stylophoneGeraet } from "@/lib/storage/lokal"
 import type { Geraet } from "@/lib/theory/tasten"
-import { EINSTELLUNGEN, FELDER, REGLER, SCHALTER } from "@/lib/theory/stylophone"
+import { EINSTELLUNGEN, FELDER, REGLER, SCHALTER, VIDEOS } from "@/lib/theory/stylophone"
 
 const KLASSIK_TEILE = [
   ["Ein/Aus · vorne links", "Schaltet das Gerät ein. Aus, wenn du nicht spielst."],
@@ -42,6 +42,24 @@ export function StylophoneSeite() {
       <Link href="/stylophone" className="btn mt-4 w-full">
         Stylophone-Session · 8 Min
       </Link>
+
+      {!klassik && (
+        <section>
+          <h2 className="rule mb-3 mt-8">Videos</h2>
+          <p className="mb-3 text-[13px] leading-relaxed text-dim">
+            Erklärvideos vom Hersteller, auf Englisch. Sie öffnen bei YouTube.
+          </p>
+          <ul className="grid grid-cols-2 gap-[9px]">
+            {VIDEOS.map((video) => (
+              <li key={video.url}>
+                <a href={video.url} target="_blank" rel="noreferrer" className="btn btn-ghost btn-small h-full w-full">
+                  {video.name} <span aria-hidden>↗</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )}
 
       {klassik ? (
         <section>
