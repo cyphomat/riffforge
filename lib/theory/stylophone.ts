@@ -93,3 +93,16 @@ export const EINSTELLUNGEN: Einstellung[] = [
 ]
 
 export const UEBEN = EINSTELLUNGEN[0]
+
+/** Dubreq's own tutorials for the GEN X-2. Linked, never embedded: nothing loads until tapped. */
+export const VIDEOS = [
+  { id: "Il4riYxHWFU", name: "So benutzt man das GEN X-2" },
+  { id: "uur7ttDbQIs", name: "Hüllkurve" },
+  { id: "T8KE0rcavV0", name: "Filter" },
+  { id: "LNzz8d1Eyno", name: "Delay" },
+  { id: "hhQMjnUBGsY", name: "LFO" },
+  { id: "cEF52wa6Twg", name: "Fingerstreifen" },
+  { id: "yA5xFtZCygY", name: "PWM und Suboktaven" },
+  { id: "yBLar8thR1w", name: "Rückseite" },
+  { id: "8aeDY6BVoYM", name: "Anschlüsse" },
+].map(({ id, name }) => ({ name, url: `https://www.youtube.com/watch?v=${id}` }))
