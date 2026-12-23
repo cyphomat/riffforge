@@ -680,7 +680,8 @@ nichts in den Log, es liest ihn nur für dieses Tempo.
 
 Wer auf einem Stylophone GEN X-2 mitübt, findet unter **/wissen/stylophone** alle
 Regler und vier Einstellungen als Bedienfeld. Mit dem Schalter dort steht bei
-Songs, beim Stimmgerät und bei Hörfragen eine Zeile zum Einstellen.
+Songs, beim Stimmgerät und bei Hörfragen eine Zeile zum Einstellen. Denselben
+Schalter gibt es auf dem Start-Schirm der Session, wenn die Gitarren-Roulette läuft.
 
 ### Soundcheck
 
