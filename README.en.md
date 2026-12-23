@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="Open the app" src="https://img.shields.io/badge/App-open-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2080%20green-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2082%20green-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Licence" src="https://img.shields.io/badge/Licence-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-works-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Dependencies" src="https://img.shields.io/badge/Dependencies-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -672,14 +672,13 @@ nothing to the log, it only reads it for that tempo.
 
 ### Stylophone
 
-If you practise along on a Stylophone GEN X-2, **/wissen/stylophone** shows every
-control and four settings as a panel. With the switch there, songs, the tuner and
-listening questions get a line on how to set it up. The session's start screen
-carries the same switch when the guitar roulette is on.
-
-With the switch on, *Heute* shows a **Stylophone** button: its own eight-minute session
-(warm-up, technique, riff) with a keyboard instead of tablature. It counts as a practice
-day, but not towards the guitar patches.
+If you practise along on a Stylophone, pick your device on **/wissen/stylophone**, on the
+session's start screen or on **/stylophone**: the pocket original (S-1, 20 keys, octave
+switch and vibrato) or the GEN X-2 (25 keys, four settings as a panel). Songs, the tuner
+and listening questions then get a line on how to set it up, and *Heute* a **Stylophone**
+button: its own eight-minute session with a keyboard instead of tablature. The pocket
+original only gets exercises that fit its keys. It counts as a practice day, but not
+towards the guitar patches.
 
 ### Soundcheck
 

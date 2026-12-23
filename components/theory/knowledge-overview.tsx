@@ -30,7 +30,7 @@ const WEITER = [
   { href: "/wissen/effekte", titel: "Pedale und Effekte", text: "Was wohin in die Kette gehört." },
   { href: "/wissen/gitarre", titel: "Die Gitarre", text: "Regler, Pickup-Schalter, Boost, Killswitch." },
   { href: "/wissen/soundcheck", titel: "Soundcheck", text: "Wie man Amp und Pedale dreht." },
-  { href: "/wissen/stylophone", titel: "Stylophone", text: "GEN X-2 einstellen und verstehen." },
+  { href: "/wissen/stylophone", titel: "Stylophone", text: "Klassik und GEN X-2 einstellen." },
   { href: "/wissen/schule", titel: "Die Schule", text: "Lektionen mit Tabs und Backing Tracks." },
 ]
 

@@ -4,7 +4,7 @@
 
 <p align="center">
   <a href="https://cyphomat.github.io/riffforge/"><img alt="App öffnen" src="https://img.shields.io/badge/App-öffnen-e8a23d?style=for-the-badge&labelColor=17161b"></a>
-  <img alt="Tests" src="https://img.shields.io/badge/Tests-2080%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
+  <img alt="Tests" src="https://img.shields.io/badge/Tests-2082%20grün-7fa65c?style=for-the-badge&labelColor=17161b">
   <a href="./LICENSE"><img alt="Lizenz" src="https://img.shields.io/badge/Lizenz-MIT-6f8fa6?style=for-the-badge&labelColor=17161b"></a>
   <img alt="Offline" src="https://img.shields.io/badge/Offline-läuft-6f93ad?style=for-the-badge&labelColor=17161b">
   <img alt="Abhängigkeiten" src="https://img.shields.io/badge/Abhängigkeiten-5-a7a3ab?style=for-the-badge&labelColor=17161b">
@@ -678,14 +678,13 @@ nichts in den Log, es liest ihn nur für dieses Tempo.
 
 ### Stylophone
 
-Wer auf einem Stylophone GEN X-2 mitübt, findet unter **/wissen/stylophone** alle
-Regler und vier Einstellungen als Bedienfeld. Mit dem Schalter dort steht bei
-Songs, beim Stimmgerät und bei Hörfragen eine Zeile zum Einstellen. Denselben
-Schalter gibt es auf dem Start-Schirm der Session, wenn die Gitarren-Roulette läuft.
-
-Mit dem Schalter steht auf *Heute* der Knopf **Stylophone**: eine eigene Session von
-acht Minuten (Aufwärmen, Technik, Riff) mit Klaviatur statt Tabulatur. Sie zählt als
-Übungstag, aber nicht für die Gitarren-Aufnäher.
+Wer auf einem Stylophone mitübt, wählt unter **/wissen/stylophone**, am Start-Schirm
+der Session oder unter **/stylophone** sein Gerät: den Klassiker (S-1, 20 Tasten,
+Oktavschalter und Vibrato) oder das GEN X-2 (25 Tasten, vier Einstellungen als
+Bedienfeld). Bei Songs, Stimmgerät und Hörfragen steht dann eine Zeile zum
+Einstellen, und auf *Heute* der Knopf **Stylophone**: eine eigene Session von acht
+Minuten mit Klaviatur statt Tabulatur. Auf dem Klassiker kommen nur Übungen, die auf
+seine Tasten passen. Sie zählt als Übungstag, aber nicht für die Gitarren-Aufnäher.
 
 ### Soundcheck
 

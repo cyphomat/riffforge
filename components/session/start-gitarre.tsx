@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react"
 import { MdCasino, MdMusicNote, MdTune } from "react-icons/md"
-import { StylophoneHinweis } from "@/components/theory/stylophone-panel"
-import { merkeStylophone, mitStylophone } from "@/lib/storage/lokal"
+import { StylophoneHinweis, StylophoneWahl } from "@/components/theory/stylophone-panel"
+import { stylophoneGeraet } from "@/lib/storage/lokal"
+import type { Geraet } from "@/lib/theory/tasten"
 import { Stimmgeraet } from "./stimmgeraet"
 
 interface StartGitarreProps {
@@ -24,13 +25,8 @@ interface StartGitarreProps {
  */
 export function StartGitarre({ gitarre, sieben, onAndere, onWeiter }: StartGitarreProps) {
   const [stimmen, setStimmen] = useState(false)
-  const [stylophone, setStylophone] = useState(false)
-  useEffect(() => setStylophone(mitStylophone()), [])
-
-  const stylophoneUmschalten = () => {
-    merkeStylophone(!stylophone)
-    setStylophone(!stylophone)
-  }
+  const [stylophone, setStylophone] = useState<Geraet | null>(null)
+  useEffect(() => setStylophone(stylophoneGeraet()), [])
 
   return (
     <div className="huelle pt-8">
@@ -56,16 +52,12 @@ export function StartGitarre({ gitarre, sieben, onAndere, onWeiter }: StartGitar
         </button>
       </div>
 
-      <button
-        onClick={stylophoneUmschalten}
-        aria-pressed={stylophone}
-        className={`btn btn-small mt-[9px] w-full py-3 ${stylophone ? "" : "btn-ghost"}`}
-      >
-        {stylophone ? "Ich übe mit dem Stylophone ✓" : "Ich übe mit dem Stylophone"}
-      </button>
+      <div className="mt-4">
+        <StylophoneWahl geraet={stylophone} onWahl={setStylophone} />
+      </div>
       {stylophone && (
         <div className="mt-[9px]">
-          <StylophoneHinweis />
+          <StylophoneHinweis wahl={stylophone} />
         </div>
       )}
 

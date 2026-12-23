@@ -2,18 +2,24 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
-import { StylophoneFeld } from "@/components/theory/stylophone-panel"
-import { merkeStylophone, mitStylophone } from "@/lib/storage/lokal"
+import { KlassikFeld, StylophoneFeld, StylophoneWahl } from "@/components/theory/stylophone-panel"
+import { stylophoneGeraet } from "@/lib/storage/lokal"
+import type { Geraet } from "@/lib/theory/tasten"
 import { EINSTELLUNGEN, FELDER, REGLER, SCHALTER } from "@/lib/theory/stylophone"
 
-export function StylophoneSeite() {
-  const [an, setAn] = useState(false)
-  useEffect(() => setAn(mitStylophone()), [])
+const KLASSIK_TEILE = [
+  ["Ein/Aus · vorne links", "Schaltet das Gerät ein. Aus, wenn du nicht spielst."],
+  ["Vibrato · vorne links", "Lässt jeden Ton schwingen."],
+  ["Oktave · unten", "Drei Stufen: 1 tief für Bass, 2 der klassische Klang, 3 hoch für Lead."],
+  ["Lautstärke · rechts", "Am Rädchen an der Seite."],
+  ["Kopfhörer · links", "3,5-mm-Buchse für Kopfhörer oder Verstärker."],
+  ["Stimmen · Unterseite", "Gerät auf die Seite drehen, Stift auf eine Taste halten und drehen, bis der Ton stimmt."],
+] as const
 
-  const umschalten = () => {
-    merkeStylophone(!an)
-    setAn(!an)
-  }
+export function StylophoneSeite() {
+  const [geraet, setGeraet] = useState<Geraet | null>(null)
+  useEffect(() => setGeraet(stylophoneGeraet()), [])
+  const klassik = geraet === "klassik"
 
   return (
     <div className="huelle">
@@ -21,13 +27,13 @@ export function StylophoneSeite() {
         <span className="kicker">Wissen</span>
         <h1 className="display mt-1 text-[30px] text-fg sm:text-[40px]">Stylophone</h1>
         <p className="mt-2 text-[14.5px] leading-relaxed text-muted">
-          Für das GEN X-2: wie man es einstellt und was die Regler machen.
+          Für den Klassiker (S-1) und das GEN X-2: wie man sie einstellt und was die Regler machen.
         </p>
       </header>
 
-      <button onClick={umschalten} aria-pressed={an} className={`btn mt-4 w-full ${an ? "" : "btn-ghost"}`}>
-        {an ? "Ich übe mit dem Stylophone ✓" : "Ich übe mit dem Stylophone"}
-      </button>
+      <div className="mt-4">
+        <StylophoneWahl geraet={geraet} onWahl={setGeraet} />
+      </div>
       <p className="mt-2 text-[13px] leading-relaxed text-dim">
         Dann steht bei Songs, beim Stimmgerät und bei Hörfragen eine Zeile zum Einstellen. Gilt nur auf diesem
         Gerät.
@@ -37,6 +43,21 @@ export function StylophoneSeite() {
         Stylophone-Session · 8 Min
       </Link>
 
+      {klassik ? (
+        <section>
+          <h2 className="rule mb-3 mt-8">Die Schalter</h2>
+          <KlassikFeld />
+          <dl className="mt-4 space-y-2">
+            {KLASSIK_TEILE.map(([name, text]) => (
+              <div key={name} className="border-b border-line pb-2">
+                <dt className="kicker text-akzent">{name}</dt>
+                <dd className="mt-0.5 text-[14.5px] leading-snug text-fg">{text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+      ) : (
+        <>
       {EINSTELLUNGEN.map((einstellung) => (
         <section key={einstellung.id}>
           <h2 className="rule mb-2 mt-8">{einstellung.name}</h2>
@@ -68,6 +89,9 @@ export function StylophoneSeite() {
           ))}
         </dl>
       </section>
+
+        </>
+      )}
 
       <p className="mt-6 text-[13px] leading-relaxed text-dim">
         Die Namen und Funktionen stammen aus der Anleitung, die vier Einstellungen sind eigene Ausgangspunkte.{" "}

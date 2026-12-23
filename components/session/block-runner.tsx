@@ -395,8 +395,8 @@ export function BlockRunner({ block, index, total, onComplete }: BlockRunnerProp
       {drill.tasten && (
         <>
           {/* A song already shows its notes below; its keys are a sequence without the beat. */}
-          <Klaviatur schritte={drill.tasten} takt={!drill.song} />
-          <StylophoneKlang key={drill.id} klang={drill.klang} />
+          <Klaviatur schritte={drill.tasten} takt={!drill.song} geraet={drill.geraet} />
+          <StylophoneKlang key={drill.id} geraet={drill.geraet} klang={drill.klang} vibrato={drill.vibrato} />
         </>
       )}
 

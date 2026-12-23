@@ -33,7 +33,7 @@ import { PixelFeuer, ZELLE } from "@/components/ui/pixel-feuer"
 import { Onboarding } from "@/components/session/onboarding"
 import { PracticeCalendar } from "@/components/session/practice-calendar"
 import { Welcome } from "@/components/session/welcome"
-import { gitarren, merkeWillkommen, mitStylophone, repertoire, saitenBuch, willkommenGesehen } from "@/lib/storage/lokal"
+import { gitarren, merkeWillkommen, stylophoneGeraet, repertoire, saitenBuch, willkommenGesehen } from "@/lib/storage/lokal"
 import { saitenZeilen, type SaitenZeile } from "@/lib/session/saiten"
 import { EMPTY_LOG, TECHNIQUE_LABELS, type BlockKind, type PracticeLog, type SessionBlock } from "@/lib/session/types"
 import { MdGridOn, MdLinearScale, MdMusicNote, MdPiano, MdTune } from "react-icons/md"
@@ -106,7 +106,7 @@ export function PracticeOverview() {
     setWoche(fenster.at(-1) ?? null)
     setVorwoche(fenster.length > 1 ? fenster.at(-2)! : null)
     setSaiten(saitenZeilen(gelesen, saitenBuch(), gitarren().map((g) => g.name)))
-    setStylophone(mitStylophone())
+    setStylophone(stylophoneGeraet() !== null)
     setLoaded(true)
   }, [])
 
