@@ -1,5 +1,6 @@
 import { z } from "zod"
 import type { Song } from "@/lib/theory/song"
+import type { Schritt } from "@/lib/theory/tasten"
 import type { RepertoireStelle } from "./repertoire-session"
 
 export const TECHNIQUES = [
@@ -66,6 +67,8 @@ export interface Drill {
    * kommen. `tab` ist dann aus ihnen gerechnet, nicht getippt.
    */
   song?: Song
+  /** Stylophone drills only: one entry per metronome click, or the keys of a song. */
+  tasten?: Schritt[]
 }
 
 /** How the player felt about a round. Drives the next tempo. */

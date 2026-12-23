@@ -33,6 +33,10 @@ export function StylophoneSeite() {
         Gerät.
       </p>
 
+      <Link href="/stylophone" className="btn mt-4 w-full">
+        Stylophone-Session · 8 Min
+      </Link>
+
       {EINSTELLUNGEN.map((einstellung) => (
         <section key={einstellung.id}>
           <h2 className="rule mb-2 mt-8">{einstellung.name}</h2>
