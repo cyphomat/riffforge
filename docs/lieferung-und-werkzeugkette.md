@@ -16,22 +16,16 @@
   ihren Transitiven mit — nichts davon geht an einen Besucher, es läuft kein
   Server, aber `next dev` läuft auf diesem Rechner. Wo eine Transitive hängt,
   kommt die geflickte Fassung als `pnpm.overrides` in `package.json`. Im
-  Moment ist es **einer**: `minimatch` 7 bis 11.0.0 geht auf 11.x
-  (GHSA-g3hv-75wg-m249). `eslint` zieht die geflickte Reihe ab 10.15.0
-  selbst, `typescript-eslint` hängt noch auf 10.x — zieht auch das nach,
-  fliegt der Override raus. Der Bereich trifft nur verwundbare Fassungen,
-  er zeigt also von selbst ins Leere, sobald niemand sie mehr verlangt.
-  Die elf früheren waren nach dem Sprung auf Next 16, Tailwind 4 und
+  Moment ist es **keiner**: der letzte (`minimatch`, GHSA-g3hv-75wg-m249)
+  flog im Dezember 2026 raus, die Kette zieht die geflickte Fassung selbst.
+  Elf ältere waren nach dem Sprung auf Next 16, Tailwind 4 und
   Vitest 5 überflüssig — geprüft ohne jeden Override und mit frisch
   aufgelöster Lockfile. Wer eine Abhängigkeit
   hebt, schaut danach in `pnpm audit` und räumt Overrides weg, die ins Leere
   zeigen.
-  Die einzige Ausnahme steht in `pnpm.auditConfig.ignoreGhsas`:
-  GHSA-vfj7-8cjw-p6xm in `braces`, für das es **keine** geflickte Fassung gibt
-  und das nur über den Linter hereinkommt (`eslint-config-next` → `fast-glob`
-  → `micromatch`). Die Muster dort stammen aus unserer eigenen Konfiguration,
-  nicht von einem Besucher. Sobald es einen Fix gibt, fliegt die Ausnahme
-  raus. Geprüft wird wöchentlich von `audit.yml`, weil neue Meldungen mit der
+  Ausnahmen (`pnpm.auditConfig.ignoreGhsas`) gibt es keine mehr: die Meldung
+  zu `braces` (GHSA-vfj7-8cjw-p6xm) wurde im Oktober 2026 zurückgezogen.
+  Geprüft wird wöchentlich von `audit.yml`, weil neue Meldungen mit der
   Zeit kommen, nicht mit Commits — und bewusst nicht im Deploy, damit eine
   fremde Meldung keinen eiligen Fix aufhält.
   **Leer heisst nicht sicher.** Next 16.4.1 schloss im Oktober zwei
