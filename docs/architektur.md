@@ -190,7 +190,8 @@
 | `lib/storage/theory-log.ts` | localStorage, einziger Zugriffspunkt auf die Antworten |
 | `components/theory/*` | Griffbrett, Fragekarte, Übersicht |
 | `lib/update/version.ts` | Bau-Stempel vergleichen: eigene Fassung, Server, Original |
-| `lib/update/check.ts` | Holt Stempel und Original-Commits, leert den Cache |
+| `lib/update/check.ts` | Holt Stempel und Original-Commits, leert den eigenen Cache |
+| `lib/update/caches.ts` | Welche Caches Riffforge gehören; fremde unter derselben Herkunft bleiben liegen |
 | `tools/version.mjs` | Schreibt den Bau-Stempel — läuft vor jedem Build |
 | `tools/shots.mjs` | Die README-Bildschirme, aus echten Seiten mit Beispieldaten |
 | `.github/workflows/audit.yml` | `pnpm audit` einmal die Woche, unabhängig von Commits |
