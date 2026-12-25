@@ -3,6 +3,11 @@
 // die Huelle einmal im Cache liegt, braucht eine Session kein Netz mehr.
 const CACHE = 'mga-2026-10-21.4'
 
+// Alle Apps unter derselben Herkunft (github.io) teilen sich den Cache-Speicher.
+// Geloescht wird nur, was von Riffforge stammt — dieselbe Regel wie isOwnCache in
+// lib/update/caches.ts.
+const EIGEN = 'mga-'
+
 // Nur stabile URLs. Die JS-Chunks von Next tragen Hashes im Namen und koennen
 // hier nicht stehen — die kommen beim ersten Online-Besuch ueber den
 // Laufzeit-Cache dazu.
@@ -42,7 +47,7 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches
       .keys()
-      .then((keys) => Promise.all(keys.filter((key) => key !== CACHE).map((key) => caches.delete(key))))
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith(EIGEN) && key !== CACHE).map((key) => caches.delete(key))))
       .then(() => self.clients.claim()),
   )
 })

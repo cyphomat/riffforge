@@ -1,6 +1,7 @@
 "use client"
 
 import { asset } from "@/lib/base-path"
+import { isOwnCache } from "./caches"
 import {
   buildStampSchema,
   UPSTREAM,
@@ -63,7 +64,7 @@ export async function fetchUpstreamCommits(since: string): Promise<UpstreamCommi
 /**
  * Holt die neue Fassung und lädt neu.
  *
- * Der Cache muss vorher weg. Der Service Worker fragt zwar das Netz zuerst,
+ * Der eigene Cache muss vorher weg. Der Service Worker fragt zwar das Netz zuerst,
  * aber er ist selbst eine Datei im Cache: ohne `update()` beantwortet ein alter
  * Worker die nächste Anfrage genauso wie die letzte.
  */
@@ -71,7 +72,7 @@ export async function applyUpdate(): Promise<void> {
   try {
     if ("caches" in window) {
       const keys = await caches.keys()
-      await Promise.all(keys.map((key) => caches.delete(key)))
+      await Promise.all(keys.filter(isOwnCache).map((key) => caches.delete(key)))
     }
     if ("serviceWorker" in navigator) {
       const registrations = await navigator.serviceWorker.getRegistrations()
