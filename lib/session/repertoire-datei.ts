@@ -181,9 +181,10 @@ const zahl = (wert: number) => String(wert).replace(".", ",")
 
 function soundText(sound: Sound | undefined): string {
   if (!sound) return "keiner"
-  const { amp, kanal, gain, eq, boost } = sound
+  const { preset, amp, kanal, gain, eq, boost } = sound
   const regler = (name: string, wert: number | undefined) => wert !== undefined && `${name} ${zahl(wert)}`
   return [
+    preset && `Preset ${preset}`,
     amp,
     kanal,
     gain && `Gain ${zahl(gain.von)}–${zahl(gain.bis)}`,
