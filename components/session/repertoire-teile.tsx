@@ -23,6 +23,7 @@ export function SoundNotizen({ sound }: { sound?: Sound }) {
     ["Präsenz", sound.eq?.praesenz],
   ].flatMap(([name, wert]) => (typeof wert === "number" ? [`${name} ${zahl(wert)}`] : []))
   const zeilen = [
+    ["Preset", sound.preset],
     ["Amp", sound.amp],
     ["Kanal", sound.kanal],
     ["Gain", sound.gain && (sound.gain.von === sound.gain.bis ? zahl(sound.gain.von) : `${zahl(sound.gain.von)} bis ${zahl(sound.gain.bis)}`)],

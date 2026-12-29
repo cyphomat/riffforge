@@ -23,6 +23,7 @@ export const SPUREN = ["Rhythmus", "Lead"] as const
 export const UEBETEMPO_NEU = 70
 
 export interface SoundEntwurf {
+  preset: string
   amp: string
   kanal: string
   gainVon: string
@@ -89,6 +90,7 @@ export function songEntwurf(song?: RepertoireSong): SongEntwurf {
     taktarten: song?.taktarten.join(", ") ?? "4/4",
     quelle: song?.quelle ?? "",
     sound: {
+      preset: sound?.preset ?? "",
       amp: sound?.amp ?? "",
       kanal: sound?.kanal ?? "",
       gainVon: alsText(sound?.gain?.von),
@@ -106,6 +108,7 @@ export function songEntwurf(song?: RepertoireSong): SongEntwurf {
 function soundAusEntwurf(e: SoundEntwurf): Sound | undefined {
   const regler = (eingabe: string) => (eingabe.trim() === "" ? undefined : alsZahl(eingabe))
   const sound: Sound = {}
+  if (wahlweise(e.preset)) sound.preset = wahlweise(e.preset)
   if (wahlweise(e.amp)) sound.amp = wahlweise(e.amp)
   if (wahlweise(e.kanal)) sound.kanal = wahlweise(e.kanal)
   // One gain value alone means exactly that setting.
@@ -136,6 +139,7 @@ const FELDNAMEN: Record<string, string> = {
   bis: "Bis Takt",
   spur: "Spur",
   uebetempoProzent: "Übetempo",
+  preset: "Preset",
   amp: "Amp",
   kanal: "Kanal",
   boost: "Boost",

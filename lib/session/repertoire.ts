@@ -52,6 +52,8 @@ export type Abschnitt = z.infer<typeof abschnittSchema>
 
 /** Everything optional: a song without a dialled-in sound is normal. */
 export const soundSchema = z.object({
+  /** Name of a saved preset on whatever device or plugin is in use. */
+  preset: text.optional(),
   amp: text.optional(),
   kanal: text.optional(),
   gain: z

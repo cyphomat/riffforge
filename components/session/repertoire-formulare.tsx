@@ -214,6 +214,7 @@ export function SongFormular({
       <details open={Object.values(entwurf.sound).some(Boolean) || undefined}>
         <summary className="kicker cursor-pointer py-2 text-stahl">Sound — alles freiwillig</summary>
         <div className="mt-2 space-y-4">
+          <Feld label="Preset" wert={entwurf.sound.preset} onChange={setzeSound("preset")} platzhalter="Dani Metal" />
           <Feld label="Amp" wert={entwurf.sound.amp} onChange={setzeSound("amp")} />
           <Feld label="Kanal" wert={entwurf.sound.kanal} onChange={setzeSound("kanal")} />
           <p className="text-[13px] text-dim">Regler von 0 bis 10.</p>

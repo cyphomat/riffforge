@@ -131,6 +131,11 @@ describe("Sound aus dem Formular", () => {
   const mitSound = (sound: Partial<SongEntwurf["sound"]>) =>
     songAusEntwurf(entwurf({ sound: { ...songEntwurf().sound, ...sound } }), "x")
 
+  it("keeps the preset name, trimmed", () => {
+    expect(song(mitSound({ preset: " Testpreset " })).sound).toEqual({ preset: "Testpreset" })
+    expect(song(mitSound({ preset: "  " })).sound).toBeUndefined()
+  })
+
   it("nimmt nur, was ausgefüllt ist, auch mit Dezimalkomma", () => {
     expect(song(mitSound({ amp: " Testamp ", mitten: "6,5", bass: "0" })).sound).toEqual({
       amp: "Testamp",
